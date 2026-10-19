@@ -91,7 +91,9 @@ class FuIMG extends Model
         $this->FU_img_d = $FU_img_d;
 
         $this->FU_img_sev = $data['FU_img_sev'];
-
+        $this->FU_img_sev_tool = $data['FU_img_sev_tool'];
+        $this->FU_img_sev_score = $data['FU_img_sev_score'];
+        
         $FU_img_remi_d = "{$data['FU_img_remi_d_y']}-{$data['FU_img_remi_d_m']}-{$data['FU_img_remi_d_d']}";
         $FU_img_remi_d_replace = str_replace('-', '', $FU_img_remi_d);
 

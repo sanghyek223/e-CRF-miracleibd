@@ -57,14 +57,16 @@
                 <table class="inner-tbl">
                     <colgroup>
                         <col style="width: 10%;">
+                        <col style="width: 25%;">
                         <col style="width: auto;">
-                        <col style="width: 21%;">
+                        <col style="width: 18%;">
                     </colgroup>
 
                     <thead>
                     <tr>
                         <th scope="col">No</th>
                         <th scope="col">수술명</th>
+                        <th scope="col">기타 수술명</th>
                         <th scope="col">수술일</th>
                     </tr>
                     </thead>
@@ -109,6 +111,7 @@
                 target.show();
             } else {
                 target.hide();
+                target.find('select').val('');
                 target.find('input[type=text]').val('');
             }
 
@@ -138,6 +141,21 @@
             });
         });
 
+        $(document).on('change', `${form} .op-list-select`, function () {
+            const value = $(this).val();
+
+            const $parent = $(this).closest('.op-list-tr');
+            const etc_text = $parent.find('.op-list-etc-text');
+
+            if (value == '15') {
+                etc_text.removeAttr('disabled');
+            } else {
+                etc_text.attr('disabled', true).val('');
+            }
+
+            validateEssChk();
+        });
+
         $(document).on('click', `${form} .op-list-del`, function () {
             const _this = $(this);
 
@@ -149,10 +167,15 @@
 
                     $(item).find('.op-list-eq').html(`${eq}차`)
 
-                    const op_text = `out_OP${eq}`;
-                    $(item).find('.op-list-text')
-                        .attr('name', op_text)
-                        .attr('id', op_text);
+                    const op_select = `out_OP${eq}`;
+                    $(item).find('.op-list-select')
+                        .attr('name', op_select)
+                        .attr('id', op_select);
+
+                    const op_etc_text = `out_OP${eq}_ow`;
+                    $(item).find('.op-list-etc-text')
+                        .attr('name', op_etc_text)
+                        .attr('id', op_etc_text);
 
                     const op_y = `out_OP${eq}_d_y`;
                     $(item).find('.op-list-y')

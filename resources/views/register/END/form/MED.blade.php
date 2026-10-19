@@ -128,6 +128,30 @@
             <td colspan="3" class="text-left ESS-CHK">
                 <div class="radio-wrap n4">
                     @foreach($medConfig['end_bio_cat'] as $key => $val)
+                        @break($key == '7')
+                        <x-input.radio field="end_bio_cat" value="{{ $key }}" :text="$val" :data="$register->end_bio_cat"/>
+                    @endforeach
+                </div>
+
+                <div class="radio-wrap n4">
+                    @foreach($medConfig['end_bio_cat'] as $key => $val)
+                        @continue($key < '7')
+                        @break($key == '10')
+                        <x-input.radio field="end_bio_cat" value="{{ $key }}" :text="$val" :data="$register->end_bio_cat"/>
+                    @endforeach
+                </div>
+
+                <div class="radio-wrap n4">
+                    @foreach($medConfig['end_bio_cat'] as $key => $val)
+                        @continue($key < '10')
+                        @break($key == '13')
+                        <x-input.radio field="end_bio_cat" value="{{ $key }}" :text="$val" :data="$register->end_bio_cat"/>
+                    @endforeach
+                </div>
+
+                <div class="radio-wrap n4">
+                    @foreach($medConfig['end_bio_cat'] as $key => $val)
+                        @continue($key < '13')
                         <x-input.radio field="end_bio_cat" value="{{ $key }}" :text="$val" :data="$register->end_bio_cat"/>
                     @endforeach
                 </div>

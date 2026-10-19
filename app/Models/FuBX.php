@@ -40,37 +40,104 @@ class FuBX extends Model
         static::saved(function ($FuBX) {
             $Fu = $FuBX->Fu()->first();
 
-            // Follosw-up IBD Type 에 따라서 검체 정보 입력 값에 따라 업데이트
+            $FU_endo_sev = null;
+
             // UC 일떄
-            if ($Fu->FU_ibd_type == '1' && !is_null($FuBX->FU_MES)) {
-                $FU_endo_sev = $FuBX->FU_MES;
+            if ($Fu->FU_ibd_type == '1' && !is_null($FuBX->FU_CD_endo_k) && !is_null($FuBX->FU_UC_endo_score)) {
+
+                if ($FuBX->FU_CD_endo_k == '1') {
+                    $FU_endo_sev = $FuBX->FU_UC_endo_score;
+                } else {
+                    switch ($FuBX->FU_UC_endo_score) {
+                        case '0':
+                        case '1':
+                            $FU_endo_sev = 1;
+                            break;
+
+                        case '2':
+                        case '3':
+                        case '4':
+                            $FU_endo_sev = 2;
+                            break;
+
+                        case '5':
+                        case '6':
+                            $FU_endo_sev = 3;
+                            break;
+
+                        case '7':
+                        case '8':
+                            $FU_endo_sev = 4;
+                            break;
+
+                        default:
+                            break;
+                    }
+                }
             }
 
             // CD 일떄
-            if ($Fu->FU_ibd_type == '2' && !is_null($FuBX->FU_SES_CD)) {
-                switch ($FuBX->FU_SES_CD) {
-                    case '0':
-                    case '1':
-                    case '2':
-                        $FU_endo_sev = 1;
-                        break;
+            if ($Fu->FU_ibd_type == '2' && !is_null($FuBX->FU_CD_endo_k) && !is_null($FuBX->FU_CD_endo_score)) {
 
-                    case '3':
-                    case '4':
-                    case '5':
-                    case '6':
-                        $FU_endo_sev = 2;
-                        break;
+                if ($FuBX->FU_CD_endo_k == '1') {
+                    switch ($FuBX->FU_CD_endo_score) {
+                        case '0':
+                        case '1':
+                        case '2':
+                            $FU_endo_sev = 1;
+                            break;
 
-                    case '7':
-                    case '8':
-                    case '9':
-                        $FU_endo_sev = 3;
-                        break;
+                        case '3':
+                        case '4':
+                        case '5':
+                        case '6':
+                            $FU_endo_sev = 2;
+                            break;
 
-                    default:
-                        $FU_endo_sev = 4;
-                        break;
+                        case '7':
+                        case '8':
+                        case '9':
+                            $FU_endo_sev = 3;
+                            break;
+
+                        case '10':
+                        case '11':
+                        case '12':
+                            $FU_endo_sev = 3;
+                            break;
+
+                        default:
+                            break;
+                    }
+                } else {
+
+                    switch ($FuBX->FU_CD_endo_score) {
+                        case '0':
+                        case '1':
+                        case '2':
+                            $FU_endo_sev = 1;
+                            break;
+
+                        case '3':
+                        case '4':
+                        case '5':
+                        case '6':
+                        case '7':
+                        case '8':
+                            $FU_endo_sev = 2;
+                            break;
+
+                        case '9':
+                        case '10':
+                        case '11':
+                        case '12':
+                            $FU_endo_sev = 3;
+                            break;
+
+                        default:
+                            $FU_endo_sev = 4;
+                            break;
+                    }
                 }
             }
 
@@ -216,9 +283,11 @@ class FuBX extends Model
         $this->FU_Bx_TI_r3 = $data['FU_Bx_TI_r3'] ?? null;
         $this->FU_Bx_TI_r4 = $data['FU_Bx_TI_r4'] ?? null;
 
-        $this->FU_MES = ($is_uc) ? $data['FU_MES'] : null;
-        $this->FU_UCEIS = ($is_uc) ? $data['FU_UCEIS'] : null;
-        $this->FU_SES_CD = ($is_cd) ? $data['FU_SES_CD'] : null;
+        $this->FU_UC_endo_k = ($is_uc) ? $data['FU_UC_endo_k'] : null;
+        $this->FU_UC_endo_score = ($is_uc) ? $data['FU_UC_endo_score'] : null;
+
+        $this->FU_CD_endo_k = ($is_cd) ? $data['FU_CD_endo_k'] : null;
+        $this->FU_CD_endo_score = ($is_cd) ? $data['FU_CD_endo_score'] : null;
 
         // 입력상태
         if (!$is_uc && !$is_cd) {

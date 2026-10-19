@@ -1,7 +1,9 @@
 @php
     $common_field = "out_OP{$eq}";
+    $opConfig = $registerConfig['OUT']['OP'];
 
-    $op_list_text = $register->{$common_field} ?? '';
+    $op_list_select = $register->{$common_field} ?? '';
+    $op_list_etc_text = $register->{"{$common_field}_ow"} ?? '';
     $op_list_date = explode('-', $register->{$common_field . '_dt'} ?? '');
     
     $op_list_date_y = $op_list_date[0] ?? '';
@@ -18,7 +20,16 @@
     </th>
 
     <td class="text-left ESS-CHK">
-        <x-input.text field="{{ $common_field }}" :data="$op_list_text" class="form-item full op-list-text"/>
+        <select name="{{ $common_field }}" id="{{ $common_field }}" class="form-item full op-list-select">
+            <option value="">선택</option>
+            @foreach($opConfig['out_OP'] as $key => $val)
+                <option value="{{ $key }}" @selected($op_list_select == $key)>{{ $val }}</option>
+            @endforeach
+        </select>
+    </td>
+
+    <td class="text-left ESS-CHK">
+        <x-input.text field="{{ $common_field }}_ow" :data="$op_list_etc_text" class="form-item full op-list-etc-text" :disabled="$op_list_select != '15'"/>
     </td>
 
     <td class="ESS-CHK">

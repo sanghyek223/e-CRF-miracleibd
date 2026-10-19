@@ -72,6 +72,19 @@
             </td>
         </tr>
 
+        <tr class="img-d-tr">
+            <th scope="row">Severity 평가도구</th>
+            <td colspan="3" class="text-left ESS-CHK">
+                <div class="radio-wrap">
+                    @foreach($imgConfig['b_img_sev_tool'] as $key => $val)
+                        <x-input.radio field="b_img_sev_tool" value="{{ $key }}" :text="$val" :data="$register->b_img_sev_tool"/>
+                    @endforeach
+
+                    <x-input.text field="b_img_sev_score" :data="$register->b_img_sev_score" class="form-item small ml-10" onlynumber/> 점
+                </div>
+            </td>
+        </tr>
+
         <tr class="b_img_remi_d-tr" style="display: {{ $register->b_img_sev != '1' ? 'none' : '' }} ">
             <th scope="row">
                 Remission 발생일

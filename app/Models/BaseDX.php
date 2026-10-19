@@ -103,12 +103,14 @@ class BaseDX extends Model
         $this->b_WT = $data['b_WT'];
         $this->b_BMI = $data['b_BMI'];
 
-
         // IBD Type 별 데이터 구분용
         $is_uc = ($this->IBD_type == '1');
         $is_cd = ($this->IBD_type == '2');
 
         $this->b_UC_l = $is_uc ? $data['b_UC_l'] : null;
+        $this->b_UC_atypical = $is_uc ? $data['b_UC_atypical'] : null;
+        $this->b_UC_atypical_k = ($this->b_UC_atypical == '1') ? $data['b_UC_atypical_k'] : null;
+        $this->b_UC_atypical_ow = ($this->b_UC_atypical == '1') ? $data['b_UC_atypical_ow'] : null;
         $this->b_UC_sev = $is_uc ? $data['b_UC_sev'] : null;
 
         $this->b_CD_l = $is_cd ? $data['b_CD_l'] : null;
@@ -117,6 +119,10 @@ class BaseDX extends Model
         $this->b_CD_behav = $is_cd ? $data['b_CD_behav'] : null;
         $this->b_CD_PA_modi = $is_cd ? $data['b_CD_PA_modi'] : null;
 
+
+        $this->b_EIM = $data['b_EIM'];
+        $this->b_EIM_k = $data['b_EIM_k'];
+        $this->b_EIM_k_ow = $data['b_EIM_k_ow'];
 
         $this->b_med = $data['b_med'];
 
@@ -128,7 +134,19 @@ class BaseDX extends Model
         $this->b_MTX = $data['b_MTX'] ?? null;
         $this->b_tofa = $data['b_tofa'] ?? null;
         $this->b_oza = $data['b_oza'] ?? null;
+
         $this->b_st = $data['b_st'] ?? null;
+        $this->b_st_high = $data['b_st_high'] ?? null;
+        $this->b_st_high_cnt = $data['b_st_high_cnt'] ?? null;
+
+        $b_st_high_d = "{$data['b_st_high_d_y']}-{$data['b_st_high_d_m']}-{$data['b_st_high_d_d']}";
+        $b_st_high_d_replace = str_replace('-', '', $b_st_high_d);
+
+        if (empty($b_st_high_d_replace)) {
+            $b_st_high_d = '';
+        }
+
+        $this->b_st_high_d = $b_st_high_d;
 
 
         $this->b_bio = $data['b_bio'] ?? null;
@@ -192,10 +210,20 @@ class BaseDX extends Model
 
         $this->is_uc = (($this->IBD_type ?? '') == '1');
         $this->is_cd = (($this->IBD_type ?? '') == '2');
+
+        $this->is_eim = (($this->b_EIM ?? '') == '1');
         $this->is_med = (($this->b_med ?? '') == '1');
+
         $this->is_b_5ASA = ($this->b_5ASA == '1');
+
         $this->is_bio = (($this->b_bio ?? '') == '1' && $this->is_med);
 
+        $b_st_high_d = empty($this->b_st_high_d) ? '' : explode('-', $this->b_st_high_d);
+
+        $this->b_st_high_d_y = $b_st_high_d[0] ?? '';
+        $this->b_st_high_d_m = $b_st_high_d[1] ?? '';
+        $this->b_st_high_d_d = $b_st_high_d[2] ?? '';
+        
         return $this;
     }
 

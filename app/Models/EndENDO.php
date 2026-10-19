@@ -93,6 +93,9 @@ class EndENDO extends Model
         $this->end_asst_d = $end_asst_d;
 
         $this->end_UC_l = $data['end_UC_l'];
+        $this->end_UC_atypical = $data['end_UC_atypical'];
+        $this->end_UC_atypical_k = ($this->end_UC_atypical == '1') ? $data['end_UC_atypical_k'] : null;
+        $this->end_UC_atypical_ow = ($this->end_UC_atypical == '1') ? $data['end_UC_atypical_ow'] : null;
         $this->end_UC_sev = $data['end_UC_sev'];
 
         $this->end_CD_l = $data['end_CD_l'];

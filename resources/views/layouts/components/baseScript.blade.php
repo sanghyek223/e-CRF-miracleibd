@@ -48,5 +48,13 @@
 
             layer.remove();
         });
+
+        $(document).on('click', '.trace-today-close', function () {
+            const layer = $(this).closest('.popup-wrap');
+
+            setCookie24(layer.attr('id'), 'done', 1);
+
+            layer.remove();
+        });
     </script>
 @endif

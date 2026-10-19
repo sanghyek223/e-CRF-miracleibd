@@ -79,10 +79,12 @@ class OutOP extends Model
 
         // 수술 리스트
         for ($i = 1; $i <= $opConfig['op_list_max']; $i++) {
-            $text_field = "out_OP{$i}";
+            $select_field = "out_OP{$i}";
+            $text_etc_field = "out_OP{$i}_ow";
             $date_field = "out_OP{$i}_dt";
 
-            $out_OP = $data[$text_field] ?? '';
+            $out_OP = $data[$select_field] ?? '';
+            $out_OP_ow = $data[$text_etc_field] ?? '';
             $out_OP_d_y = $data["out_OP{$i}_d_y"] ?? '';
             $out_OP_d_m = $data["out_OP{$i}_d_m"] ?? '';
             $out_OP_d_d = $data["out_OP{$i}_d_d"] ?? '';
@@ -94,8 +96,9 @@ class OutOP extends Model
                 $out_OP_d = '';
             }
 
-            $this->{$text_field} = $is_OP_y ? $out_OP : null;
-            $this->{$date_field} = $is_OP_y ? $out_OP_d : null;
+            $this->{$select_field} = $out_OP ?? null;
+            $this->{$text_etc_field} = $out_OP_ow ?? null;
+            $this->{$date_field} = $out_OP_d ?? null;
         }
 
         // 입력상태

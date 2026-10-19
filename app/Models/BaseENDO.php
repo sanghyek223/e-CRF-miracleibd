@@ -88,8 +88,11 @@ class BaseENDO extends Model
         $this->b_endo_d_uk = $data['b_endo_d_uk'];
         $this->b_endo_d = (empty($this->b_endo_d_uk) ? $b_endo_d : null);
 
-        $this->b_MES = ($BaseDX->is_uc ? $data['b_MES'] : null); // MES (UC인 경우)
-        $this->b_SES_CD = ($BaseDX->is_cd ? $data['b_SES_CD'] : null); // SES-CD (CD인 경우)
+        $this->b_UC_endo_k = ($BaseDX->is_uc ? $data['b_UC_endo_k'] : null); // MES (UC인 경우)
+        $this->b_UC_endo_score = ($BaseDX->is_uc ? $data['b_UC_endo_score'] : null); // SES-CD (CD인 경우)
+
+        $this->b_CD_endo_k = ($BaseDX->is_cd ? $data['b_CD_endo_k'] : null); // SES-CD (CD인 경우)
+        $this->b_CD_endo_score = ($BaseDX->is_cd ? $data['b_CD_endo_score'] : null); // SES-CD (CD인 경우)
 
         $this->b_endo_sev = $data['b_endo_sev'];
 

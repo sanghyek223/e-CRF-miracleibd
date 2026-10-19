@@ -119,6 +119,13 @@ return [
                 '9' => 'Indeterminate',
             ],
 
+            'b_UC_atypical_k' => [ // Atypical feature
+                '1' => 'Appendiceal orifice inflammation',
+                '2' => 'Backwash ileitis',
+                '3' => 'Reverse gradient',
+                '4' => '기타',
+            ],
+
             'cd_location' => [ // Location
                 '1' => 'L1 (ileal)',
                 '2' => 'L2 (colonic)',
@@ -138,6 +145,25 @@ return [
                 '1' => 'B1',
                 '2' => 'B2 (stricturing)',
                 '3' => 'B3 (penetrating)',
+            ],
+
+            'b_EIM_k' => [ // 장외증상
+                '1' => '말초관절염',
+                '2' => '축성 척추관절염(강직성 척추염·천장관절염 포함)',
+                '3' => '부착부염',
+                '4' => '손발가락염',
+                '5' => '결절홍반',
+                '6' => '괴저성 농피증',
+                '7' => '스위트 증후군',
+                '8' => '전이성 피부 크론병',
+                '9' => '구강 아프타성 궤양',
+                '10' => '증식성 화농성 구내염',
+                '11' => '구강안면 육아종증',
+                '12' => '포도막염',
+                '13' => '상공막염',
+                '14' => '공막염',
+                '15' => '원발성 경화성 담관염',
+                '16' => '기타',
             ],
 
             'b_bio_n' => [
@@ -161,9 +187,15 @@ return [
         ],
 
         'ENDO' => [
-            'b_MES' => array_combine(range(0, 3), range(0, 3)), // UC MES
+            'b_UC_endo_k' => [ // UC MES
+                '1' => 'MES',
+                '2' => 'UCEIS',
+            ],
 
-            'b_SES_CD' => array_combine(range(0, 12), range(0, 12)), // SES-CD
+            'b_CD_endo_k' => [ // SES-CD
+                '1' => 'SES-CD',
+                '2' => 'CDEIS',
+            ],
 
             'b_endo_sev' => [ // 내시경 Severity
                 '0' => 'inactive (remission)',
@@ -207,6 +239,12 @@ return [
                 '2' => 'mild',
                 '3' => 'moderate',
                 '4' => 'severe',
+            ],
+
+            'b_img_sev_tool' => [ // Severity 평가도구
+                '1' => 'CDAI',
+                '2' => 'HBI',
+                '3' => 'Mayo score',
             ],
 
             'b_inv_seg' => [ // Involved segment (checkbox key => 필드명, value => 1 고정)
@@ -505,6 +543,24 @@ return [
         ],
 
         'OP' => [
+            'out_OP' => [
+                '1' => 'Total proctocolectomy with ileal pouch–anal anastomosis',
+                '2' => 'Subtotal colectomy',
+                '3' => 'Total abdominal colectomy',
+                '4' => 'Total colectomy with ileorectal anastomosis',
+                '5' => 'Completion proctectomy',
+                '6' => 'Ileocecal resection',
+                '7' => 'Ileocolic resection',
+                '8' => 'Small bowel resection',
+                '9' => 'Strictureplasty',
+                '10' => 'Segmental colectomy',
+                '11' => 'Incision and drainage (I&D)',
+                '12' => 'Seton placement and drainage',
+                '13' => 'Fistulotomy',
+                '14' => 'Fistulectomy',
+                '15' => '기타',
+            ],
+
             'op_list_max' => 10,
         ],
 
@@ -717,10 +773,14 @@ return [
                 '1' => 'granuloma',
             ],
 
+            'FU_UC_endo_k' => [
+                '1' => 'MES',
+                '2' => 'UCEIS',
+            ],
 
-            'FU_SES_CD' => [ // Terminal ileum - 병리결과4
-                '0' => 'no granuloma',
-                '1' => 'granuloma',
+            'FU_CD_endo_k' => [
+                '1' => 'SES-CD',
+                '2' => 'CDEIS',
             ],
         ],
 
@@ -858,6 +918,12 @@ return [
                 '4' => 'severe',
             ],
 
+            'FU_img_sev_tool' => [ // Severity 평가도구
+                '1' => 'CDAI',
+                '2' => 'HBI',
+                '3' => 'Mayo score',
+            ],
+
             'FU_inv_seg' => [ // Involved segment (checkbox key => 필드명, value => 1 고정)
                 'FU_inv_seg1' => 'ileum',
                 'FU_inv_seg2' => 'terminal ileum',
@@ -899,11 +965,18 @@ return [
             ],
 
             'end_UC_sev' => [ // UC - Severity
-                '0' => 'inactive',
-                '1' => 'remission',
-                '2' => 'mild',
-                '3' => 'moderate',
-                '4' => 'severe',
+                '0' => 'remission',
+                '1' => 'mild',
+                '2' => 'moderate',
+                '3' => 'severe',
+                '9' => 'Indeterminate',
+            ],
+
+            'end_UC_atypical_k' => [
+                '1' => 'Appendiceal orifice inflammation',
+                '2' => 'Backwash ileitis',
+                '3' => 'Reverse gradient',
+                '4' => '기타',
             ],
 
             'end_CD_l' => [ // CD - Location
@@ -914,11 +987,11 @@ return [
             ],
 
             'end_CD_sev' => [ // CD - Severity
-                '0' => 'inactive',
-                '1' => 'remission',
-                '2' => 'mild',
-                '3' => 'moderate',
-                '4' => 'severe',
+                '0' => 'remission',
+                '1' => 'mild',
+                '2' => 'moderate',
+                '3' => 'severe',
+                '9' => 'Indeterminate',
             ],
 
             'end_CD_behav' => [ // CD - Behavior
@@ -954,14 +1027,14 @@ return [
 
             'file' => [
                 'FASTQ_f1' => [
-                    'name' =>'FASTQ 파일 업로드 (1)',
+                    'name' => 'FASTQ 파일 업로드 (1)',
                     'file_size' => 'FASTQ_f1_size',
                     'origin_name' => 'FASTQ_f1_name',
                     'upload_name' => 'FASTQ_f1_name_real',
                 ],
 
                 'FASTQ_f2' => [
-                    'name' =>'FASTQ 파일 업로드 (2)',
+                    'name' => 'FASTQ 파일 업로드 (2)',
                     'file_size' => 'FASTQ_f2_size',
                     'origin_name' => 'FASTQ_f2_name',
                     'upload_name' => 'FASTQ_f2_name_real',

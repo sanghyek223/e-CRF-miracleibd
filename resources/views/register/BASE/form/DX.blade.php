@@ -6,6 +6,8 @@
 
     $uc_display = $register->is_uc ? '' : 'none';
     $cd_display = $register->is_cd ? '' : 'none';
+
+    $eim_display = $register->is_eim ? '' : 'none';
     $med_display = $register->is_med ? '' : 'none';
     $bio_display = $register->is_bio ? '' : 'none';
 @endphp
@@ -104,6 +106,10 @@
                         <x-input.radio field="b_UC_l" value="{{ $key }}" :text="$val" :data="$register->b_UC_l"/>
                     @endforeach
                 </div>
+
+                <div class="checkbox-wrap">
+                    <x-input.checkbox field="b_UC_atypical" value="1" text="Atypical feature" class="ESS-CHK-NONE" :data="$register->b_UC_atypical"/>
+                </div>
             </td>
 
             <th scope="row">Severity</th>
@@ -111,6 +117,24 @@
                 <div class="radio-wrap">
                     @foreach($dxConfig['uc_severity'] as $key => $val)
                         <x-input.radio field="b_UC_sev" value="{{ $key }}" :text="$val" :data="$register->b_UC_sev"/>
+                    @endforeach
+                </div>
+            </td>
+        </tr>
+
+        <tr class="atypical-tr" style="display: {{ $register->b_UC_atypical != '1' ? 'none' : '' }}">
+            <th scope="row">Atypical feature</th>
+            <td colspan="3" class="text-left ESS-CHK">
+                <div class="radio-wrap">
+                    @foreach($dxConfig['b_UC_atypical_k'] as $key => $val)
+                        @if($key != '4')
+                            <x-input.radio field="b_UC_atypical_k" value="{{ $key }}" :text="$val" :data="$register->b_UC_atypical_k"/>
+                        @else
+                            <div class="inWrap">
+                                <x-input.radio2 field="b_UC_atypical_k" value="{{ $key }}" :text="$val" :data="$register->b_UC_atypical_k"/>
+                                ( <x-input.text field="b_UC_atypical_ow" :data="$register->b_UC_atypical_ow" :disabled="$register->b_UC_atypical_k != '4'" class="form-item large"/> )
+                            </div>
+                        @endif
                     @endforeach
                 </div>
             </td>
@@ -172,6 +196,41 @@
         </tr>
 
         <tr>
+            <th colspan="4" class="active">장외증상 (EIM)</th>
+        </tr>
+
+        <tr>
+            <th scope="row">장외증상 유무</th>
+            <td colspan="3" class="text-left ESS-CHK">
+                <div class="radio-wrap">
+                    @foreach($registerConfig['yn'] as $key => $val)
+                        <x-input.radio field="b_EIM" value="{{ $key }}" :text="$val" :data="$register->b_EIM"/>
+                    @endforeach
+                </div>
+            </td>
+        </tr>
+
+        <tr class="eim-tr" style="display: {{ $eim_display }}">
+            <th scope="row">장외증상</th>
+            <td colspan="3" class="text-left ESS-CHK">
+                <div class="radio-wrap n4">
+                    @foreach($dxConfig['b_EIM_k'] as $key => $val)
+                        @break($key == '16')
+                        <x-input.radio field="b_EIM_k" value="{{ $key }}" :text="$val" :data="$register->b_EIM_k"/>
+                    @endforeach
+                </div>
+
+                <div class="radio-wrap">
+                    @foreach($dxConfig['b_EIM_k'] as $key => $val)
+                        @continue($key != '16')
+                        <x-input.radio field="b_EIM_k" value="{{ $key }}" :text="$val" :data="$register->b_EIM_k"/>
+                        <x-input.text field="b_EIM_k_ow" :data="$register->b_EIM_k_ow" :disabled="$register->b_EIM_k != '16'" class="form-item large"/>
+                    @endforeach
+                </div>
+            </td>
+        </tr>
+
+        <tr>
             <th colspan="4" class="active">약물</th>
         </tr>
 
@@ -193,11 +252,9 @@
                     @foreach($registerConfig['yn'] as $key => $val)
                         <x-input.radio field="b_5ASA" value="{{ $key }}" :text="$val" :data="$register->b_5ASA"/>
                     @endforeach
-                    @if(isDev())
 
                     (<x-input.checkbox field="b_5ASA_PO" value="{{ $key }}" text="경구약" :data="$register->b_5ASA_PO" class="b_5ASA-check" :disabled="!$register->is_b_5ASA" :checked="!is_null($register->b_5ASA_PO)"/>
                     <x-input.checkbox field="b_5ASA_PR" value="{{ $key }}" text="좌약" :data="$register->b_5ASA_PR"  class="b_5ASA-check" :disabled="!$register->is_b_5ASA" :checked="!is_null($register->b_5ASA_PR)"/>)
-                    @endif
                 </div>
             </td>
 
@@ -227,6 +284,19 @@
                     @foreach($registerConfig['yn'] as $key => $val)
                         <x-input.radio field="b_st" value="{{ $key }}" :text="$val" :data="$register->b_st"/>
                     @endforeach
+                </div>
+
+                <div class="form-group date mt-10 b_st-detail" style="display: {{ $register->b_st != '1' ? 'none' : '' }}">
+                    <div class="radio-wrap">
+                        <x-input.checkbox field="b_st_high" value="1" text="고용량 투여" class="ESS-CHK-NONE" :data="$register->b_st_high"/>
+                    </div>
+
+                    ( 투여 횟수: <x-input.text field="b_st_high_cnt" value="1" class="form-item line small text-center" :data="$register->b_st_high_cnt" :disabled="$register?->b_st_high != '1'"/> 회,
+                    시기:
+                    <x-input.text field="b_st_high_d_y" :data="$register->b_st_high_d_y" class="form-item line small text-center dateY date-calc" maxlength="4" onlynumber :disabled="$register?->b_st_high != '1'"/> /
+                    <x-input.text field="b_st_high_d_m" :data="$register->b_st_high_d_m" class="form-item line small text-center dateM date-calc" maxlength="2" onlynumber :disabled="$register?->b_st_high != '1'"/> /
+                    <x-input.text field="b_st_high_d_d" :data="$register->b_st_high_d_d" class="form-item line small text-center dateD date-calc" maxlength="2" onlynumber :disabled="$register?->b_st_high != '1'"/>
+                    <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker b_st_high_d_calendar" data-target="b_st_high_d" data-maxdate="{{ now()->format('Y-m-d') }}">
                 </div>
             </td>
         </tr>
@@ -357,19 +427,21 @@
                     type1_target.show();
 
                     type2_target.hide();
-                    type2_target.find('input[type=radio]').prop('checked', false);
+                    type2_target.find('input[type=radio]').prop('checked', false).change();
                     break;
 
                 case '2':
                     type2_target.show();
 
                     type1_target.hide();
-                    type1_target.find('input[type=radio]').prop('checked', false);
+                    type1_target.find('input[type=radio]').prop('checked', false).change();
+                    type1_target.find('input[type=checkbox]').prop('checked', false).change();
                     break;
 
                 default:
                     type1_target.hide();
-                    type1_target.find('input[type=radio]').prop('checked', false);
+                    type1_target.find('input[type=radio]').prop('checked', false).change();
+                    type1_target.find('input[type=checkbox]').prop('checked', false).change();
 
                     type2_target.hide();
                     type2_target.find('input[type=radio]').prop('checked', false);
@@ -394,6 +466,64 @@
             }
 
             $(form).find('#b_BMI').val(bmi);
+        });
+
+        $(document).on('change', `${form} #b_UC_atypical`, function () {
+            const checked = $(this).is(':checked');
+            const target = $(form).find('.atypical-tr');
+
+            if (checked) {
+                target.show();
+            } else {
+                target.hide();
+                target.find('input[type=text]').val('');
+                target.find('input[type=radio]').prop('checked', false).change();
+            }
+
+            validateEssChk();
+        });
+
+        $(document).on('change', `${form} input[name=b_UC_atypical_k]`, function () {
+            const checked = $(this).is(':checked');
+            const value = $(this).val();
+            const target = $(form).find('#b_UC_atypical_ow');
+
+            if (checked && value == '4') {
+                target.removeAttr('disabled');
+            } else {
+                target.val('');
+                target.attr('disabled', true);
+            }
+
+            validateEssChk();
+        });
+
+        $(document).on('change', `${form} input[name=b_EIM]`, function () {
+            const value = $(form).find('input[name=b_EIM]:checked').val() || '';
+            const target = $(form).find('.eim-tr');
+
+            if (parseInt(value) === 1) {
+                target.show();
+            } else {
+                target.hide();
+                target.find('input[type=text]').val('');
+                target.find('input[type=radio]').prop('checked', false).change();
+            }
+
+            validateEssChk();
+        });
+
+        $(document).on('change', `${form} input[name=b_EIM_k]`, function () {
+            const value = $(form).find('input[name=b_EIM_k]:checked').val() || '';
+            const target = $(form).find('#b_EIM_k_ow');
+
+            if (value === '16') {
+                target.removeAttr('disabled');
+            } else {
+                target.attr('disabled', true).val('');
+            }
+
+            validateEssChk();
         });
 
         $(document).on('change', `${form} input[name=b_med]`, function () {
@@ -433,6 +563,37 @@
             } else {
                 target.hide();
                 target.find('input[type=text]').val('');
+            }
+
+            validateEssChk();
+        });
+
+        $(document).on('change', `${form} input[name=b_st]`, function () {
+            const value = $(form).find('input[name=b_st]:checked').val() || '';
+            const target = $(form).find('.b_st-detail');
+
+            if (parseInt(value) === 1) {
+                target.show();
+            } else {
+                target.hide();
+                target.find('input[type=text]').val('');
+                target.find('input[type=checkbox]').prop('checked', false).change();
+            }
+
+            validateEssChk();
+        });
+
+        $(document).on('change', `${form} #b_st_high`, function () {
+            const checked = $(this).is(':checked');
+            const target = $(form).find('.b_st-detail');
+            const calendar = $(form).find('.b_st_high_d_calendar');
+
+            if (checked) {
+                calendar.show();
+                target.find('input[type=text]').removeAttr('disabled');
+            } else {
+                calendar.hide();
+                target.find('input[type=text]').attr('disabled', true).val('');
             }
 
             validateEssChk();

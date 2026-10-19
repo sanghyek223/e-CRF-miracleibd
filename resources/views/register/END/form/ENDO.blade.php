@@ -71,6 +71,10 @@
                                 <x-input.radio field="end_UC_l" value="{{ $key }}" :text="$val" :data="$register->end_UC_l"/>
                             @endforeach
                         </div>
+
+                        <div class="checkbox-wrap">
+                            <x-input.checkbox field="end_UC_atypical" value="1" text="Atypical feature" :data="$register->end_UC_atypical"/>
+                        </div>
                     </td>
 
                     <th scope="row">
@@ -80,6 +84,24 @@
                         <div class="radio-wrap">
                             @foreach($endoConfig['end_UC_sev'] as $key => $val)
                                 <x-input.radio field="end_UC_sev" value="{{ $key }}" :text="$val" :data="$register->end_UC_sev"/>
+                            @endforeach
+                        </div>
+                    </td>
+                </tr>
+
+                <tr class="atypical-tr" style="display: {{ $register->end_UC_atypical != '1' ? 'none' : '' }}">
+                    <th scope="row">Atypical feature</th>
+                    <td colspan="3" class="text-left ESS-CHK">
+                        <div class="radio-wrap">
+                            @foreach($endoConfig['end_UC_atypical_k'] as $key => $val)
+                                @if($key != '4')
+                                    <x-input.radio field="end_UC_atypical_k" value="{{ $key }}" :text="$val" :data="$register->end_UC_atypical_k"/>
+                                @else
+                                    <div class="inWrap">
+                                        <x-input.radio2 field="end_UC_atypical_k" value="{{ $key }}" :text="$val" :data="$register->end_UC_atypical_k"/>
+                                        ( <x-input.text field="end_UC_atypical_ow" :data="$register->end_UC_atypical_ow" :disabled="$register->end_UC_atypical_k != '4'" class="form-item large"/> )
+                                    </div>
+                                @endif
                             @endforeach
                         </div>
                     </td>
@@ -174,5 +196,35 @@
 
             callMultiAjax(dataUrl, ajaxData);
         }
+
+        $(document).on('change', `${form} #end_UC_atypical`, function () {
+            const checked = $(this).is(':checked');
+            const target = $(form).find('.atypical-tr');
+
+            if (checked) {
+                target.show();
+            } else {
+                target.hide();
+                target.find('input[type=text]').val('');
+                target.find('input[type=radio]').prop('checked', false).change();
+            }
+
+            validateEssChk();
+        });
+
+        $(document).on('change', `${form} input[name=end_UC_atypical_k]`, function () {
+            const checked = $(this).is(':checked');
+            const value = $(this).val();
+            const target = $(form).find('#end_UC_atypical_ow');
+
+            if (checked && value == '4') {
+                target.removeAttr('disabled');
+            } else {
+                target.val('');
+                target.attr('disabled', true);
+            }
+
+            validateEssChk();
+        });
     </script>
 @endpush

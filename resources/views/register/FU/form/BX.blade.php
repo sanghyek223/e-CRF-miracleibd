@@ -558,47 +558,33 @@
         @else
             @if($register->is_uc)
                 <tr>
-                    <th scope="row">
-                        MES (UC인 경우)
-                    </th>
-                    <td class="text-left ESS-CHK">
-                        <select name="FU_MES" id="FU_MES" class="form-item w-60p">
-                            <option value="">선택</option>
-                            @for($i = 0; $i <= 3; $i++)
-                                <option value="{{ $i }}" {{ ($register->FU_MES ?? '') == $i ? 'selected' : '' }}>{{ $i }}</option>
-                            @endfor
-                        </select>
-                    </td>
+                    <th scope="row">평가도구 종류 및 점수</th>
+                    <td colspan="3" class="text-left ESS-CHK">
+                        <div class="radio-wrap">
+                            @foreach($bxConfig['FU_UC_endo_k'] as $key => $val)
+                                <x-input.radio field="FU_UC_endo_k" value="{{ $key }}" :text="$val" :data="$register->FU_UC_endo_k"/>
+                            @endforeach
 
-                    <th scope="row">
-                        UCEIS (UC인 경우)
-                    </th>
-                    <td class="text-left ESS-CHK">
-                        <select name="FU_UCEIS" id="FU_UCEIS" class="form-item w-60p">
-                            <option value="">선택</option>
-                            @for($i = 0; $i <= 8; $i++)
-                                <option value="{{ $i }}" {{ ($register->FU_UCEIS ?? '') == $i ? 'selected' : '' }}>{{ $i }}</option>
-                            @endfor
-                        </select>
+                            <span class="text ml-10">점수 :</span>
+                            <x-input.text field="FU_UC_endo_score" :data="$register->FU_UC_endo_score" class="form-item line small" maxlength="2" onlynumber/> 점
+                        </div>
                     </td>
                 </tr>
             @endif
 
             @if($register->is_cd)
                 <tr>
-                    <th scope="row">
-                        SES-CD (CD인 경우)
-                    </th>
-                    <td class="nbdr text-left ESS-CHK">
-                        <select name="FU_SES_CD" id="FU_SES_CD" class="form-item w-60p">
-                            <option value="">선택</option>
-                            @for($i = 0; $i <= 12; $i++)
-                                <option value="{{ $i }}" {{ ($register->FU_SES_CD ?? '') == $i ? 'selected' : '' }}>{{ $i }}</option>
-                            @endfor
-                        </select>
-                    </td>
+                    <th scope="row">평가도구 종류 및 점수</th>
+                    <td colspan="3" class="text-left ESS-CHK">
+                        <div class="radio-wrap">
+                            @foreach($bxConfig['FU_CD_endo_k'] as $key => $val)
+                                <x-input.radio field="FU_CD_endo_k" value="{{ $key }}" :text="$val" :data="$register->FU_CD_endo_k"/>
+                            @endforeach
 
-                    <td colspan="2" class="nbdl"></td>
+                            <span class="text ml-10">점수 :</span>
+                            <x-input.text field="FU_CD_endo_score" :data="$register->FU_CD_endo_score" class="form-item line small" maxlength="2" onlynumber/> 점
+                        </div>
+                    </td>
                 </tr>
             @endif
         @endif

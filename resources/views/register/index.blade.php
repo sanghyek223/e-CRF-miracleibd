@@ -118,6 +118,40 @@
             {{ $list->links('pagination::custom') }}
         </div>
     </div>
+
+    @if(empty($_COOKIE['trace-popup']) && $trace_list->count() > 0)
+        <div class="popup-wrap" id="trace-popup" style="top: 0; z-index: 11;">
+            <div class="popup-contents">
+                <div class="popup-tit-wrap">
+                    <h3 class="popup-tit">1년 추적검사 대상자</h3>
+                </div>
+                <div class="popup-conbox">
+                    <div class="text-box">
+                        <p><strong>대상자 정보</strong></p>
+
+                        @foreach($trace_list as $row)
+                            <div class="bg-box type-subject">
+                                <ul class="list-type list-type-dot">
+                                    <li><strong>등록번호 :</strong> {{ $row->regist_num }}</li>
+                                    <li><strong>등록일 :</strong> {{ $row->created_at }}</li>
+                                    <li><strong>1년 추적 예정일 :</strong> {{ $row->created_at->copy()->addYear() }}</li>
+                                </ul>
+                            </div>
+                        @endforeach
+
+                        <p class="mt-20 text-center">
+                            위 대상자의 1년 추적검사 진행이 필요합니다.
+                        </p>
+                    </div>
+                    <div class="btn-wrap text-center mt-20">
+                        <a href="javascript:void(0);" class="btn btn-type1 color-type1 trace-today-close">오늘 그만 보기</a>
+                    </div>
+                </div>
+
+                <a href="javascript:void(0);" class="btn btn-popup-close layer-close"><span class="hide">팝업 닫기</span></a>
+            </div>
+        </div>
+    @endif
 @endsection
 
 @section('addScript')

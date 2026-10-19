@@ -6,7 +6,7 @@
 @section('contents')
     <div class="contents inner-layer">
         <div class="sub-tit-wrap">
-            <h3 class="sub-tit">End of Study (Last F/U)</h3>
+            <h3 class="sub-tit">Latest Study (Last F/U)</h3>
         </div>
 
         @include("register.include.info")
@@ -17,7 +17,7 @@
             <div class="write-form-wrap">
                 <form id="END-frm" method="post" data-sid="{{ enCryptString($register->sid ?? 0) }}" data-case="{{ $tab }}-update" data-regist_num="{{ $patient->regist_num }}">
                     <fieldset>
-                        <legend class="hide">End of Study (Last F/U)</legend>
+                        <legend class="hide">Latest Study (Last F/U)</legend>
 
                         @include("register.END.form.{$tab}")
 

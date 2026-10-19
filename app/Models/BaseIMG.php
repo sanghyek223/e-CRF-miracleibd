@@ -90,6 +90,8 @@ class BaseIMG extends Model
         $this->b_img_k_ow = $data['b_img_k_ow'] ?? null;
 
         $this->b_img_sev = $data['b_img_sev'];
+        $this->b_img_sev_tool = $data['b_img_sev_tool'];
+        $this->b_img_sev_score = $data['b_img_sev_score'];
 
         $b_img_remi_d = "{$data['b_img_remi_d_y']}-{$data['b_img_remi_d_m']}-{$data['b_img_remi_d_d']}";
         $b_img_remi_d_replace = str_replace('-', '', $b_img_remi_d);
