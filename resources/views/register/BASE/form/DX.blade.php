@@ -293,9 +293,9 @@
 
                     ( 투여 횟수: <x-input.text field="b_st_high_cnt" value="1" class="form-item line small text-center" :data="$register->b_st_high_cnt" :disabled="$register?->b_st_high != '1'"/> 회,
                     시기:
-                    <x-input.text field="b_st_high_d_y" :data="$register->b_st_high_d_y" class="form-item line small text-center dateY date-calc" maxlength="4" onlynumber :disabled="$register?->b_st_high != '1'"/> /
-                    <x-input.text field="b_st_high_d_m" :data="$register->b_st_high_d_m" class="form-item line small text-center dateM date-calc" maxlength="2" onlynumber :disabled="$register?->b_st_high != '1'"/> /
-                    <x-input.text field="b_st_high_d_d" :data="$register->b_st_high_d_d" class="form-item line small text-center dateD date-calc" maxlength="2" onlynumber :disabled="$register?->b_st_high != '1'"/>
+                    <x-input.text field="b_st_high_d_y" :data="$register->b_st_high_d_y" class="form-item line small text-center dateY" maxlength="4" onlynumber :disabled="$register?->b_st_high != '1'"/> /
+                    <x-input.text field="b_st_high_d_m" :data="$register->b_st_high_d_m" class="form-item line small text-center dateM" maxlength="2" onlynumber :disabled="$register?->b_st_high != '1'"/> /
+                    <x-input.text field="b_st_high_d_d" :data="$register->b_st_high_d_d" class="form-item line small text-center dateD" maxlength="2" onlynumber :disabled="$register?->b_st_high != '1'"/>
                     <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker b_st_high_d_calendar" data-target="b_st_high_d" data-maxdate="{{ now()->format('Y-m-d') }}">
                 </div>
             </td>

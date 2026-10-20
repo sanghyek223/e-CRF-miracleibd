@@ -20,8 +20,8 @@
     <div class="header-wrap inner-layer">
         <h1 class="header-logo">
             <a href="/">
-                마이크로바이옴 레지스트리
-                <span>Microbiome Registry</span>
+                K-MiRACLE 레지스트리
+                <span>Korean Microbiome Research for Advancing Clinical Linkages in Enteric diseases Registry</span>
             </a>
         </h1>
 

@@ -113,7 +113,7 @@
                     <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker" data-target="b_endo_remi_d" data-maxdate="{{ now()->format('Y-m-d') }}">
 
                     <span class="text">점수 :</span>
-                    <x-input.text field="b_endo_remi_sc" :data="$register->b_endo_remi_sc" class="form-item line small text-center dateD chk-active" maxlength="2" onlynumber/> 점
+                    <x-input.text field="b_endo_remi_sc" :data="$register->b_endo_remi_sc" class="form-item line small text-center" maxlength="2" onlynumber/> 점
                 </div>
             </td>
         </tr>
@@ -193,7 +193,7 @@
 
                 if (b_UC_endo_k == '1') {
                     // MES
-                    $form.find(`${target}:[value=${score}]`).prop('checked', true).change();
+                    $form.find(`${target}[value=${score}]`).prop('checked', true).change();
                 } else {
                     // UCEIS
                     if (score == '0' || score == '1') {

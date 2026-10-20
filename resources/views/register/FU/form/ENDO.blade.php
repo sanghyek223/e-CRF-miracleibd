@@ -60,6 +60,21 @@
             </td>
         </tr>
 
+        <tr style="display: {{ $register->FU_colon_sev != '0' ? 'none' : '' }} ">
+            <th scope="row">
+                Remission 발생일
+            </th>
+
+            <td colspan="3" class="text-left ESS-CHK">
+                <div class="form-group date">
+                    <x-input.text field="FU_colon_remi_d_y" :data="$register->FU_colon_remi_d_y" class="form-item line small text-center dateY" maxlength="4" onlynumber/> /
+                    <x-input.text field="FU_colon_remi_d_m" :data="$register->FU_colon_remi_d_m" class="form-item line small text-center dateM" maxlength="2" onlynumber/> /
+                    <x-input.text field="FU_colon_remi_d_d" :data="$register->FU_colon_remi_d_d" class="form-item line small text-center dateD" maxlength="2" onlynumber/>
+                    <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker" data-target="FU_colon_remi_d" data-maxdate="{{ now()->format('Y-m-d') }}">
+                </div>
+            </td>
+        </tr>
+
         <tr>
             <th scope="row">
                 소장내시경 검사일
@@ -83,6 +98,24 @@
                     @foreach($endoConfig['FU_entero_sev'] as $key => $val)
                         <x-input.radio field="FU_entero_sev" value="{{ $key }}" :text="$val" :data="$register->FU_entero_sev"/>
                     @endforeach
+                </div>
+            </td>
+        </tr>
+
+        <tr class="FU_entero_sev-tr" style="display: {{ $register->FU_entero_sev != '0' ? 'none' : '' }} ">
+            <th scope="row">
+                Remission 발생일 / 점수
+            </th>
+
+            <td colspan="3" class="text-left ESS-CHK">
+                <div class="form-group date">
+                    <x-input.text field="FU_entero_remi_d_y" :data="$register->FU_entero_remi_d_y" class="form-item line small text-center dateY" maxlength="4" onlynumber/> /
+                    <x-input.text field="FU_entero_remi_d_m" :data="$register->FU_entero_remi_d_m" class="form-item line small text-center dateM" maxlength="2" onlynumber/> /
+                    <x-input.text field="FU_entero_remi_d_d" :data="$register->FU_entero_remi_d_d" class="form-item line small text-center dateD" maxlength="2" onlynumber/>
+                    <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker" data-target="FU_entero_remi_d" data-maxdate="{{ now()->format('Y-m-d') }}">
+
+                    <span class="text">점수 :</span>
+                    <x-input.text field="FU_entero_remi_sc" :data="$register->FU_entero_remi_sc" class="form-item line small text-center" maxlength="2" onlynumber/> 점
                 </div>
             </td>
         </tr>
@@ -113,60 +146,33 @@
                 </div>
             </td>
         </tr>
+
+        <tr class="FU_gastro_sev-tr" style="display: {{ $register->FU_gastro_sev != '0' ? 'none' : '' }} ">
+            <th scope="row">
+                Remission 발생일 / 점수
+            </th>
+
+            <td colspan="3" class="text-left ESS-CHK">
+                <div class="form-group date">
+                    <x-input.text field="FU_gastro_remi_d_y" :data="$register->FU_gastro_remi_d_y" class="form-item line small text-center dateY" maxlength="4" onlynumber/> /
+                    <x-input.text field="FU_gastro_remi_d_m" :data="$register->FU_gastro_remi_d_m" class="form-item line small text-center dateM" maxlength="2" onlynumber/> /
+                    <x-input.text field="FU_gastro_remi_d_d" :data="$register->FU_gastro_remi_d_d" class="form-item line small text-center dateD" maxlength="2" onlynumber/>
+                    <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker" data-target="FU_gastro_remi_d" data-maxdate="{{ now()->format('Y-m-d') }}">
+
+                    <span class="text">점수 :</span>
+                    <x-input.text field="FU_gastro_remi_sc" :data="$register->FU_gastro_remi_sc" class="form-item line small text-center" maxlength="2" onlynumber/> 점
+                </div>
+            </td>
+        </tr>
         </tbody>
     </table>
 </div>
 
 @push('register-script')
     <script>
-        const ibd = '{{ $register->ibd_type ?? '' }}';
-        const auto_endo_sev = '{{ $register->auto_endo_sev ?? '' }}';
-
         $(function () {
             validateEssChk();
-            autoSev();
         });
-
-        function autoSev() {
-
-            if (isEmpty(auto_endo_sev)) {
-                return;
-            }
-
-            const target = 'input[name=FU_endo_sev]';
-
-            if (ibd == '1') {
-                $(form).find(`${target}[value=${auto_endo_sev}]`).prop('checked', true);
-            } else {
-
-                switch (auto_endo_sev) {
-                    case '0':
-                    case '1':
-                    case '2':
-                        $(form).find(`${target}[value=0]`).prop('checked', true);
-                        break;
-
-                    case '3':
-                    case '4':
-                    case '5':
-                    case '6':
-                        $(form).find(`${target}[value=1]`).prop('checked', true);
-                        break;
-
-                    case '7':
-                    case '8':
-                    case '9':
-                        $(form).find(`${target}[value=2]`).prop('checked', true);
-                        break;
-
-                    default:
-                        $(form).find(`${target}[value=3]`).prop('checked', true);
-                        break;
-                }
-            }
-
-            validateEssChk();
-        }
 
         function submitAction(next = false) {
             let ajaxData = newFormData(form);
@@ -177,5 +183,33 @@
 
             callMultiAjax(dataUrl, ajaxData);
         }
+
+        $(document).on('change', 'input[name=FU_entero_sev]', function () {
+            const value = $('input[name=FU_entero_sev]:checked').val() || '';
+            const remi_target = $(form).find('.FU_entero_sev-tr');
+
+            if (value == '0') {
+                remi_target.show();
+            } else {
+                remi_target.hide();
+                remi_target.find('input[type=text]').val('');
+            }
+
+            validateEssChk();
+        });
+
+        $(document).on('change', 'input[name=FU_gastro_sev]', function () {
+            const value = $('input[name=FU_gastro_sev]:checked').val() || '';
+            const remi_target = $(form).find('.FU_gastro_sev-tr');
+
+            if (value == '0') {
+                remi_target.show();
+            } else {
+                remi_target.hide();
+                remi_target.find('input[type=text]').val('');
+            }
+
+            validateEssChk();
+        });
     </script>
 @endpush

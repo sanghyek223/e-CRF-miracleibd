@@ -77,6 +77,8 @@ class OutV extends Model
         $this->out_visit = $data['out_visit'];
         $this->out_visit_cnt = $data['out_visit_cnt'] ?? '0';
 
+        $is_visit_y = $this->out_visit == '1';
+
         // ER/Admission 리스트
         for ($i = 1; $i <= $vConfig['v_list_max']; $i++) {
             $radio_field = "out_visit{$i}_k";

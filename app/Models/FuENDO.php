@@ -80,7 +80,7 @@ class FuENDO extends Model
         $fuConfig = $this->fuConfig();
         $endoConfig = $fuConfig['ENDO'];
 
-        // 내시경 검사일
+        // 대장 내시경 검사일
         $FU_colon_d = "{$data['FU_colon_d_y']}-{$data['FU_colon_d_m']}-{$data['FU_colon_d_d']}";
         $FU_colon_d_replace = str_replace('-', '', $FU_colon_d);
 
@@ -90,6 +90,16 @@ class FuENDO extends Model
 
         $this->FU_colon_d = $FU_colon_d;
         $this->FU_colon_sev = $data['FU_colon_sev'];
+
+        // 대장내시경 severity  > remission > 발생일
+        $FU_colon_remi_d = "{$data['FU_colon_remi_d_y']}-{$data['FU_colon_remi_d_m']}-{$data['FU_colon_remi_d_d']}";
+        $FU_colon_remi_d_replace = str_replace('-', '', $FU_colon_remi_d);
+
+        if (empty($FU_colon_remi_d_replace)) {
+            $FU_colon_remi_d = '';
+        }
+
+        $this->FU_colon_remi_d = $FU_colon_remi_d;
 
         // 소장내시경 검사일
         $FU_entero_d = "{$data['FU_entero_d_y']}-{$data['FU_entero_d_m']}-{$data['FU_entero_d_d']}";
@@ -102,6 +112,16 @@ class FuENDO extends Model
         $this->FU_entero_d = $FU_entero_d;
         $this->FU_entero_sev = $data['FU_entero_sev'];
 
+        $FU_entero_remi_d = "{$data['FU_entero_remi_d_y']}-{$data['FU_entero_remi_d_m']}-{$data['FU_entero_remi_d_d']}";
+        $FU_entero_remi_d_replace = str_replace('-', '', $FU_entero_remi_d);
+
+        if (empty($FU_entero_remi_d_replace)) {
+            $FU_entero_remi_d = '';
+        }
+
+        $this->FU_entero_remi_d = $FU_entero_remi_d;
+        $this->FU_entero_remi_sc = $data['FU_entero_remi_sc'];
+
         // 위내시경 검사일
         $FU_gastro_d = "{$data['FU_gastro_d_y']}-{$data['FU_gastro_d_m']}-{$data['FU_gastro_d_d']}";
         $FU_gastro_d_replace = str_replace('-', '', $FU_gastro_d);
@@ -113,6 +133,16 @@ class FuENDO extends Model
         $this->FU_gastro_d = $FU_gastro_d;
         $this->FU_gastro_sev = $data['FU_gastro_sev'];
 
+        $FU_gastro_remi_d = "{$data['FU_gastro_remi_d_y']}-{$data['FU_gastro_remi_d_m']}-{$data['FU_gastro_remi_d_d']}";
+        $FU_gastro_remi_d_replace = str_replace('-', '', $FU_gastro_remi_d);
+
+        if (empty($FU_gastro_remi_d_replace)) {
+            $FU_gastro_remi_d = '';
+        }
+
+        $this->FU_gastro_remi_d = $FU_gastro_remi_d;
+        $this->FU_gastro_remi_sc = $data['FU_gastro_remi_sc'];
+
         // 입력상태
         $this->status = empty($data['status']) ? 'I' : 'C';
     }
@@ -123,27 +153,35 @@ class FuENDO extends Model
         $FuBX = $Fu->FuBX;
 
         $FU_colon_d = empty($this->FU_colon_d) ? '' : explode('-', $this->FU_colon_d);
-
         $this->FU_colon_d_y = $FU_colon_d[0] ?? '';
         $this->FU_colon_d_m = $FU_colon_d[1] ?? '';
         $this->FU_colon_d_d = $FU_colon_d[2] ?? '';
 
-        $FU_entero_d = empty($this->FU_entero_d) ? '' : explode('-', $this->FU_entero_d);
+        $FU_colon_remi_d = empty($this->FU_colon_remi_d) ? '' : explode('-', $this->FU_colon_remi_d);
+        $this->FU_colon_remi_d_y = $FU_colon_remi_d[0] ?? '';
+        $this->FU_colon_remi_d_m = $FU_colon_remi_d[1] ?? '';
+        $this->FU_colon_remi_d_d = $FU_colon_remi_d[2] ?? '';
 
+        $FU_entero_d = empty($this->FU_entero_d) ? '' : explode('-', $this->FU_entero_d);
         $this->FU_entero_d_y = $FU_entero_d[0] ?? '';
         $this->FU_entero_d_m = $FU_entero_d[1] ?? '';
         $this->FU_entero_d_d = $FU_entero_d[2] ?? '';
 
-        $FU_gastro_d = empty($this->FU_gastro_d) ? '' : explode('-', $this->FU_gastro_d);
+        $FU_entero_remi_d = empty($this->FU_entero_remi_d) ? '' : explode('-', $this->FU_entero_remi_d);
+        $this->FU_entero_remi_d_y = $FU_entero_remi_d[0] ?? '';
+        $this->FU_entero_remi_d_m = $FU_entero_remi_d[1] ?? '';
+        $this->FU_entero_remi_d_d = $FU_entero_remi_d[2] ?? '';
 
+        $FU_gastro_d = empty($this->FU_gastro_d) ? '' : explode('-', $this->FU_gastro_d);
         $this->FU_gastro_d_y = $FU_gastro_d[0] ?? '';
         $this->FU_gastro_d_m = $FU_gastro_d[1] ?? '';
         $this->FU_gastro_d_d = $FU_gastro_d[2] ?? '';
 
-        $this->ibd_type = $Fu->FU_ibd_type;
-        $this->auto_endo_sev = ($this->ibd_type == '1')
-            ? $FuBX->FU_MES
-            : $FuBX->FU_SES_CD;
+        $FU_gastro_remi_d = empty($this->FU_gastro_remi_d) ? '' : explode('-', $this->FU_gastro_remi_d);
+
+        $this->FU_gastro_remi_d_y = $FU_gastro_remi_d[0] ?? '';
+        $this->FU_gastro_remi_d_m = $FU_gastro_remi_d[1] ?? '';
+        $this->FU_gastro_remi_d_d = $FU_gastro_remi_d[2] ?? '';
 
         return $this;
     }

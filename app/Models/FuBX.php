@@ -40,34 +40,36 @@ class FuBX extends Model
         static::saved(function ($FuBX) {
             $Fu = $FuBX->Fu()->first();
 
-            $FU_endo_sev = null;
+            $FU_colon_sev = null;
 
             // UC 일떄
-            if ($Fu->FU_ibd_type == '1' && !is_null($FuBX->FU_CD_endo_k) && !is_null($FuBX->FU_UC_endo_score)) {
+            if ($Fu->FU_ibd_type == '1' && !is_null($FuBX->FU_UC_endo_k) && !is_null($FuBX->FU_UC_endo_score)) {
 
-                if ($FuBX->FU_CD_endo_k == '1') {
-                    $FU_endo_sev = $FuBX->FU_UC_endo_score;
+                // MES
+                if ($FuBX->FU_UC_endo_k == '1') {
+                    $FU_colon_sev = $FuBX->FU_UC_endo_score;
                 } else {
+                    // UCEIS
                     switch ($FuBX->FU_UC_endo_score) {
                         case '0':
                         case '1':
-                            $FU_endo_sev = 1;
+                            $FU_colon_sev = 0;
                             break;
 
                         case '2':
                         case '3':
                         case '4':
-                            $FU_endo_sev = 2;
+                            $FU_colon_sev = 1;
                             break;
 
                         case '5':
                         case '6':
-                            $FU_endo_sev = 3;
+                            $FU_colon_sev = 2;
                             break;
 
                         case '7':
                         case '8':
-                            $FU_endo_sev = 4;
+                            $FU_colon_sev = 3;
                             break;
 
                         default:
@@ -80,30 +82,32 @@ class FuBX extends Model
             if ($Fu->FU_ibd_type == '2' && !is_null($FuBX->FU_CD_endo_k) && !is_null($FuBX->FU_CD_endo_score)) {
 
                 if ($FuBX->FU_CD_endo_k == '1') {
+
+                    // SES-CD
                     switch ($FuBX->FU_CD_endo_score) {
                         case '0':
                         case '1':
                         case '2':
-                            $FU_endo_sev = 1;
+                            $FU_colon_sev = 0;
                             break;
 
                         case '3':
                         case '4':
                         case '5':
                         case '6':
-                            $FU_endo_sev = 2;
+                            $FU_colon_sev = 1;
                             break;
 
                         case '7':
                         case '8':
                         case '9':
-                            $FU_endo_sev = 3;
+                            $FU_colon_sev = 2;
                             break;
 
                         case '10':
                         case '11':
                         case '12':
-                            $FU_endo_sev = 3;
+                            $FU_colon_sev = 3;
                             break;
 
                         default:
@@ -111,11 +115,12 @@ class FuBX extends Model
                     }
                 } else {
 
+                    // CDEIS
                     switch ($FuBX->FU_CD_endo_score) {
                         case '0':
                         case '1':
                         case '2':
-                            $FU_endo_sev = 1;
+                            $FU_colon_sev = 0;
                             break;
 
                         case '3':
@@ -124,26 +129,27 @@ class FuBX extends Model
                         case '6':
                         case '7':
                         case '8':
-                            $FU_endo_sev = 2;
+                            $FU_colon_sev = 1;
                             break;
 
                         case '9':
                         case '10':
                         case '11':
-                        case '12':
-                            $FU_endo_sev = 3;
+                            $FU_colon_sev = 2;
                             break;
 
                         default:
-                            $FU_endo_sev = 4;
+                            if ($FuBX->FU_CD_endo_score >= '12') {
+                                $FU_colon_sev = 3;
+                            }
                             break;
                     }
                 }
             }
 
-            // 내시경 Severity 업데이트
+            // 대장 내시경 Severity 업데이트
             $Fu->FuENDO->update([
-                'FU_endo_sev' => $FU_endo_sev ?? null,
+                'FU_colon_sev' => $FU_colon_sev ?? null,
             ]);
 
             // saving 할때 하면 상태값 업데이트 반영안되서 저장 완료후
