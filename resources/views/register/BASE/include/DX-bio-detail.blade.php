@@ -19,7 +19,10 @@
 
 <tr class="bio-detail-tr">
     <th scope="row bio-detail-eq">
-        {{ $eq }}차
+        <span class="bio-detail-eq">{{ $eq }}차</span>
+        @if($eq != 1)
+            <a href="javascript:void(0);" class="btn btn-detail-del bio-detail-del" title="삭제">−</a>
+        @endif
     </th>
 
     <td class="ESS-CHK">
