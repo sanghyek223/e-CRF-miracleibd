@@ -188,6 +188,9 @@ class MypageServices extends AppServices
             case 'user-update':
                 return $this->userUpdate($request);
 
+            case 'next-password':
+                return $this->nextPassword($request);
+                
             default:
                 return notFoundRedirect();
         }
@@ -358,6 +361,23 @@ class MypageServices extends AppServices
                 'msg' => '수정 되었습니다.',
                 'location' => $this->ajaxActionLocation('reload'),
             ]);
+        } catch (\Exception $e) {
+            return $this->dbRollback($e);
+        }
+    }
+
+    private function nextPassword(Request $request)
+    {
+        $this->transaction();
+
+        try {
+            $user = thisUser();
+            $user->passwordExtend();
+            $user->update();
+
+            $this->dbCommit('비밀번호 다음에 변경하기');
+
+            return $this->returnJsonData('location', $this->ajaxActionLocation('replace', getDefaultUrl()));
         } catch (\Exception $e) {
             return $this->dbRollback($e);
         }

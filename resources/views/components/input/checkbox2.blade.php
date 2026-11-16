@@ -21,14 +21,16 @@
     */
 
     $data = $data ?? '';
-    $checked = ($data == $value); // 숫자값이 있을수있어서 == 으로 체크
+
+    $exceptAttributes = ['text', 'data', 'field', 'active', 'active2'];
 @endphp
 
 <label class="checkbox-group">
     <input type="checkbox" id="{{ $field }}" name="{{ $field }}"
-           {{ $attributes }}
-           @if($checked) checked @endif
+           {{ $attributes->except($exceptAttributes) }}
+
+           @checked($data == $value)
            @isset($active) data-active="{{ $active ? 'true' : 'false' }}" @endisset
            @isset($active2) data-active2="{{ $active2 ? 'true' : 'false' }}" @endisset
-           @if (isset($click) && $click === false) onclick="return false;" @endif> {!! $text ?? '' !!}
+           @if (isset($click) && $click === false) onclick="return false;" @endif > {!! $text ?? '' !!}
 </label>

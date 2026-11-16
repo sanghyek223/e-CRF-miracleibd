@@ -45,10 +45,10 @@
             <th scope="row">생년월일</th>
             <td class="text-left">
                 <div class="form-group date">
-                    <x-input.text field="birth_d_y" :data="$patient?->birth_d_y" class="form-item line small text-center dateY" maxlength="4" onlynumber/> /
-                    <x-input.text field="birth_d_m" :data="$patient?->birth_d_m" class="form-item line small text-center dateM" maxlength="2" onlynumber/> /
-                    <x-input.text field="birth_d_d" :data="$patient?->birth_d_d" class="form-item line small text-center dateD" maxlength="2" onlynumber/>
-                    <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker" data-target="birth_d" data-maxdate="{{ now()->format('Y-m-d') }}">
+                    <x-input.text field="birth_date_y" :data="$patient?->birth_d_y" class="form-item line small text-center dateY" maxlength="4" onlynumber/> /
+                    <x-input.text field="birth_date_m" :data="$patient?->birth_d_m" class="form-item line small text-center dateM" maxlength="2" onlynumber/> /
+                    <x-input.text field="birth_date_d" :data="$patient?->birth_d_d" class="form-item line small text-center dateD" maxlength="2" onlynumber/>
+                    <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker" data-target="birth" data-maxdate="{{ now()->format('Y-m-d') }}">
                 </div>
             </td>
         </tr>
@@ -107,7 +107,7 @@
                 return false;
             }
 
-            const birthStr = $('#birth_d_y').val() + "-" + $('#birth_d_m').val() + '-' + $('#birth_d_d').val();
+            const birthStr = $('#birth_date_y').val() + "-" + $('#birth_date_m').val() + '-' + $('#birth_date_d').val();
             const birth = moment(birthStr, 'YYYY-MM-DD', true);
 
             // 유효성 체크

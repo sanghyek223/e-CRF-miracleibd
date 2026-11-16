@@ -14,6 +14,10 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
 
+    const PASSWORD_CHANGE_PERIOD_DAYS = 180; // 비밀번호 변경주기 (일)
+
+    const PASSWORD_CHANGE_GRACE_MONTHS = 1; // 비밀번호 다음에 변경하기 (유예기간)
+    
     protected $primaryKey = 'sid';
 
     protected $guarded = [];
@@ -103,6 +107,23 @@ class User extends Authenticatable
 
         $this->password = Hash::make($password);
         $this->password_at = now();
+    }
+
+    public function passwordExpired()
+    {
+        // 비밀번호 변경 주기 체크
+        return $this->password_at
+            ?->addDays(self::PASSWORD_CHANGE_PERIOD_DAYS)
+            ?->isPast() ?? false;
+    }
+
+    public function passwordExtend()
+    {
+        // 비밀번호 다음에 변경 유예기간
+        // 만료일 = (오늘 + PASSWORD_CHANGE_GRACE_MONTHS) - PASSWORD_CHANGE_PERIOD_DAYS
+        $this->password_at = now()
+            ->addMonths(self::PASSWORD_CHANGE_GRACE_MONTHS)
+            ->subDays(self::PASSWORD_CHANGE_PERIOD_DAYS);
     }
 
     public function hospitalName()

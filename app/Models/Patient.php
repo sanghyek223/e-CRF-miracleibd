@@ -119,7 +119,7 @@ class Patient extends Model
             $this->org_name = $user->hospitalName();
         }
 
-        $birth = "{$data['birth_d_y']}-{$data['birth_d_m']}-{$data['birth_d_d']}";
+        $birth = "{$data['birth_date_y']}-{$data['birth_date_m']}-{$data['birth_date_d']}";
 
         $this->initial = $data['initial'];
         $this->sex = $data['sex'];

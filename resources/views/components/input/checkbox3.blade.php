@@ -19,15 +19,16 @@
          true: 체크시 타겟 대상 비활성화
          false: 체크 해제시 타겟 대상 비활성화
     */
+
+    $data = $data ?? '';
+
+    $exceptAttributes = ['text', 'data', 'field', 'active', 'active2'];
 @endphp
 
-<div>
-    <label class="checkbox-group">
-        <input type="checkbox" id="{{ $id }}" name="{{ $field }}[]"
-               {{ $attributes }}
-               @if($checked ?? false) checked @endif
-               @isset($active) data-active="{{ $active ? 'true' : 'false' }}" @endisset
-               @isset($active2) data-active2="{{ $active2 ? 'true' : 'false' }}" @endisset
-               @if (isset($click) && $click === false) onclick="return false;" @endif> {!! $text ?? '' !!}
-    </label>
-</div>
+<input type="checkbox" id="{{ $field }}" name="{{ $field }}"
+       {{ $attributes->except($exceptAttributes) }}
+
+       @checked($data == $value)
+       @isset($active) data-active="{{ $active ? 'true' : 'false' }}" @endisset
+       @isset($active2) data-active2="{{ $active2 ? 'true' : 'false' }}" @endisset
+       @if (isset($click) && $click === false) onclick="return false;" @endif > {!! $text ?? '' !!}
