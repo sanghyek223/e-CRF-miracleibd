@@ -41,7 +41,7 @@ class LoginServices extends AppServices
             $user->update();
 
             // 비밀번호 변경 해야함
-//            if (!$user->passwordExpired()) {
+//            if ($user->passwordExpired()) {
 //                return $this->returnJsonData('alert', [
 //                    'case' => true,
 //                    'msg' => "비밀번호를 변경하신 지 {$user::PASSWORD_CHANGE_PERIOD_DAYS}일이 경과 하셨습니다.\n안전한 데이터 관리를 위해 비밀번호 변경이 필요합니다.",

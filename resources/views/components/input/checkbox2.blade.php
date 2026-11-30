@@ -28,7 +28,6 @@
 <label class="checkbox-group">
     <input type="checkbox" id="{{ $field }}" name="{{ $field }}"
            {{ $attributes->except($exceptAttributes) }}
-
            @checked($data == $value)
            @isset($active) data-active="{{ $active ? 'true' : 'false' }}" @endisset
            @isset($active2) data-active2="{{ $active2 ? 'true' : 'false' }}" @endisset
