@@ -49,14 +49,6 @@ class LoginServices extends AppServices
 //                ]);
 //            }
 
-//            if (!empty($user->initial_password)) {
-//                return $this->returnJsonData('alert', [
-//                    'case' => true,
-//                    'msg' => '비밀번호를 변경 하셔야 이용 가능합니다.',
-//                    'location' => $this->ajaxActionLocation('replace', route('mypage.personal')),
-//                ]);
-//            }
-
             return $this->returnJsonData('location', $this->ajaxActionLocation('replace', route('register')));
         }
 

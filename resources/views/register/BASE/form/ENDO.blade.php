@@ -33,9 +33,9 @@
                     <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker b_endo_d_calendar" data-target="b_endo_d" data-maxdate="{{ now()->format('Y-m-d') }}">
 
                     <div class="checkbox-wrap inline ml-10">
-                        <x-input.checkbox field="b_endo_d_NP" value="1" text="Not performed" :data="$register->b_endo_d_NP" :active="true" class="ESS-CHK-NONE"/>
-                        <x-input.checkbox field="b_endo_d_NA" value="1" text="Not applicable" :data="$register->b_endo_d_NA" :active="true" class="ESS-CHK-NONE"/>
-                        <x-input.checkbox field="b_endo_d_uk" value="1" text="Unknown" :data="$register->b_endo_d_uk" :active="true" class="ESS-CHK-NONE"/>
+                        <x-input.checkbox field="b_endo_d_NP" value="1" text="Not performed" :data="[$register->b_endo_d_NP]" :active="true" class="ESS-CHK-NONE"/>
+                        <x-input.checkbox field="b_endo_d_NA" value="1" text="Not applicable" :data="[$register->b_endo_d_NA]" :active="true" class="ESS-CHK-NONE"/>
+                        <x-input.checkbox field="b_endo_d_uk" value="1" text="Unknown" :data="[$register->b_endo_d_uk]" :active="true" class="ESS-CHK-NONE"/>
                     </div>
                 </div>
             </td>
@@ -125,7 +125,7 @@
             <td colspan="3" class="text-left ESS-CHK">
                 <div class="checkbox-wrap">
                     @foreach($endoConfig['b_endo_inv_seg'] as $key => $val)
-                        <x-input.checkbox field="{{ $key }}" value="1" :text="$val" class="b_endo_inv_seg-chk" :data="$register->{$key}"/>
+                        <x-input.checkbox field="{{ $key }}" value="1" :text="$val" class="b_endo_inv_seg-chk" :data="[$register->{$key}]"/>
                     @endforeach
                 </div>
             </td>
@@ -141,9 +141,9 @@
                     <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker b_entero_d_calendar" data-target="b_entero_d" data-maxdate="{{ now()->format('Y-m-d') }}">
 
                     <div class="checkbox-wrap inline ml-10">
-                        <x-input.checkbox field="b_entero_d_NP" value="1" text="Not performed" :data="$register->b_entero_d_NP" :active="true" class="ESS-CHK-NONE"/>
-                        <x-input.checkbox field="b_entero_d_NA" value="1" text="Not applicable" :data="$register->b_entero_d_NA" :active="true" class="ESS-CHK-NONE"/>
-                        <x-input.checkbox field="b_entero_d_uk" value="1" text="Unknown" :data="$register->b_entero_d_uk" :active="true" class="ESS-CHK-NONE"/>
+                        <x-input.checkbox field="b_entero_d_NP" value="1" text="Not performed" :data="[$register->b_entero_d_NP]" :active="true" class="ESS-CHK-NONE"/>
+                        <x-input.checkbox field="b_entero_d_NA" value="1" text="Not applicable" :data="[$register->b_entero_d_NA]" :active="true" class="ESS-CHK-NONE"/>
+                        <x-input.checkbox field="b_entero_d_uk" value="1" text="Unknown" :data="[$register->b_entero_d_uk]" :active="true" class="ESS-CHK-NONE"/>
                     </div>
                 </div>
             </td>

@@ -2,8 +2,15 @@
     <div class="sub-tab-cont-bg">
         <ul class="sub-tab-menu col5">
             @foreach($registerConfig['type'] as $key => $val)
-                <li class="{{ $patient->getRegStatusClass($key) }} {{ $type === $key ? 'on' : '' }}">
-                    <a href="{{ route($val['route'], ['tab' => array_key_first($registerConfig['tab'][$key]), 'regist_num' => $patient->regist_num]) }}">{{ $val['name'] }}</a>
+                <li @class([$patient->getRegStatusClass($key), 'on' => $type === $key])>
+                    <a href="{{ route($val['route'], ['tab' => array_key_first($registerConfig['tab'][$key]), 'regist_num' => $patient->regist_num]) }}" @class(['tooltip' => 'BASE' === $key])>
+                        {{ $val['name'] }}
+                        @if($key === 'BASE')
+                            <span class="tooltip-con" style="opacity: 1; display: none;">
+                                해당 데이터 입력 기관의 첫 내원을 기준으로 작성
+                            </span>
+                        @endif
+                    </a>
                 </li>
             @endforeach
         </ul>

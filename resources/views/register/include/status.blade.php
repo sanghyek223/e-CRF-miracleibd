@@ -4,7 +4,7 @@
     <div class="checkbox-wrap full-right">
         <div>
             <label class="checkbox-group">
-                <input type="checkbox" name="status" id="status" class="status-target" {{ (($register->status ?? '') === 'C') ? 'checked' : '' }} onclick="return false;"> {{ $registerConfig['tab'][$type][$tab] }} 입력 상태
+                <input type="checkbox" name="status" id="status" class="status-target" @checked($register?->status === 'C') onclick="return false;"> {{ $registerConfig['tab'][$type][$tab] }} 입력 상태
             </label>
         </div>
     </div>

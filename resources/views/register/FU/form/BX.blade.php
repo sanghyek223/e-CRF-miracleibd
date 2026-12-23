@@ -29,11 +29,16 @@
             </th>
             <td colspan="3" class="text-left ESS-CHK">
                 <div class="form-group date">
-                    <x-input.text field="FU_feces_d_y" :data="$register->FU_feces_d_y" class="form-item line small text-center dateY" maxlength="4" onlynumber/> /
-                    <x-input.text field="FU_feces_d_m" :data="$register->FU_feces_d_m" class="form-item line small text-center dateM" maxlength="2" onlynumber/> /
-                    <x-input.text field="FU_feces_d_d" :data="$register->FU_feces_d_d" class="form-item line small text-center dateD" maxlength="2" onlynumber/>
+                    <x-input.text field="FU_feces_d_y" :data="$register->FU_feces_d_y" :disabled="$register->is_FU_feces_dt_na" class="form-item line small text-center dateY chk-active" maxlength="4" onlynumber/> /
+                    <x-input.text field="FU_feces_d_m" :data="$register->FU_feces_d_m" :disabled="$register->is_FU_feces_dt_na" class="form-item line small text-center dateM chk-active" maxlength="2" onlynumber/> /
+                    <x-input.text field="FU_feces_d_d" :data="$register->FU_feces_d_d" :disabled="$register->is_FU_feces_dt_na" class="form-item line small text-center dateD chk-active" maxlength="2" onlynumber/>
                     <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker" data-target="FU_feces_d" data-maxdate="{{ now()->format('Y-m-d') }}">
+
+                    <div class="checkbox-wrap inline ml-10">
+                        <x-input.checkbox field="FU_feces_dt_na" value="1" text="획득되지 않음" :data="[$register->FU_feces_dt_na]" :active="true" class="target-active ESS-CHK-NONE"/>
+                    </div>
                 </div>
+
             </td>
         </tr>
 
@@ -43,10 +48,14 @@
             </th>
             <td colspan="3" class="text-left ESS-CHK">
                 <div class="form-group date">
-                    <x-input.text field="FU_bl_d_y" :data="$register->FU_bl_d_y" class="form-item line small text-center dateY" maxlength="4" onlynumber/> /
-                    <x-input.text field="FU_bl_d_m" :data="$register->FU_bl_d_m" class="form-item line small text-center dateM" maxlength="2" onlynumber/> /
-                    <x-input.text field="FU_bl_d_d" :data="$register->FU_bl_d_d" class="form-item line small text-center dateD" maxlength="2" onlynumber/>
+                    <x-input.text field="FU_bl_d_y" :data="$register->FU_bl_d_y" :disabled="$register->is_FU_bl_dt_na" class="form-item line small text-center dateY chk-active" maxlength="4" onlynumber/> /
+                    <x-input.text field="FU_bl_d_m" :data="$register->FU_bl_d_m" :disabled="$register->is_FU_bl_dt_na" class="form-item line small text-center dateM chk-active" maxlength="2" onlynumber/> /
+                    <x-input.text field="FU_bl_d_d" :data="$register->FU_bl_d_d" :disabled="$register->is_FU_bl_dt_na" class="form-item line small text-center dateD chk-active" maxlength="2" onlynumber/>
                     <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker" data-target="FU_bl_d" data-maxdate="{{ now()->format('Y-m-d') }}">
+
+                    <div class="checkbox-wrap inline ml-10">
+                        <x-input.checkbox field="FU_bl_dt_na" value="1" text="획득되지 않음" :data="[$register->FU_bl_dt_na]" :active="true" class="target-active ESS-CHK-NONE"/>
+                    </div>
                 </div>
             </td>
         </tr>
@@ -57,10 +66,14 @@
             </th>
             <td colspan="3" class="text-left ESS-CHK">
                 <div class="form-group date">
-                    <x-input.text field="FU_Bx_d_y" :data="$register->FU_Bx_d_y" class="form-item line small text-center dateY" maxlength="4" onlynumber/> /
-                    <x-input.text field="FU_Bx_d_m" :data="$register->FU_Bx_d_m" class="form-item line small text-center dateM" maxlength="2" onlynumber/> /
-                    <x-input.text field="FU_Bx_d_d" :data="$register->FU_Bx_d_d" class="form-item line small text-center dateD" maxlength="2" onlynumber/>
+                    <x-input.text field="FU_Bx_d_y" :data="$register->FU_Bx_d_y" :disabled="$register->is_FU_Bx_dt_na" class="form-item line small text-center dateY chk-active" maxlength="4" onlynumber/> /
+                    <x-input.text field="FU_Bx_d_m" :data="$register->FU_Bx_d_m" :disabled="$register->is_FU_Bx_dt_na" class="form-item line small text-center dateM chk-active" maxlength="2" onlynumber/> /
+                    <x-input.text field="FU_Bx_d_d" :data="$register->FU_Bx_d_d" :disabled="$register->is_FU_Bx_dt_na" class="form-item line small text-center dateD chk-active" maxlength="2" onlynumber/>
                     <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker" data-target="FU_Bx_d" data-maxdate="{{ now()->format('Y-m-d') }}">
+
+                    <div class="checkbox-wrap inline ml-10">
+                        <x-input.checkbox field="FU_Bx_dt_na" value="1" text="획득되지 않음" :data="[$register->FU_Bx_dt_na]" :active="true" class="target-active ESS-CHK-NONE"/>
+                    </div>
                 </div>
             </td>
         </tr>
@@ -99,7 +112,7 @@
             <td colspan="3" class="text-left ESS-CHK">
                 <div class="checkbox-wrap">
                     @foreach($bxConfig['FU_Bx'] as $key => $val)
-                        <x-input.checkbox field="{{ $key }}" value="1" :text="$val" :data="$register->{$key}" class="FU_Bx"/>
+                        <x-input.checkbox field="{{ $key }}" value="1" :text="$val" :data="[$register->{$key}]" class="FU_Bx"/>
                     @endforeach
                 </div>
             </td>

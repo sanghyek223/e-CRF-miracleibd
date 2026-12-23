@@ -103,6 +103,12 @@ class BaseDX extends Model
         $this->b_WT = $data['b_WT'];
         $this->b_BMI = $data['b_BMI'];
 
+        $this->b_NUDT = $data['b_NUDT'];
+        $this->b_NUDT_type = $data['b_NUDT_type'];
+
+        $this->b_TPMT = $data['b_TPMT'];
+        $this->b_TPMT_type = $data['b_TPMT_type'];
+
         // IBD Type 별 데이터 구분용
         $is_uc = ($this->IBD_type == '1');
         $is_cd = ($this->IBD_type == '2');
@@ -121,7 +127,22 @@ class BaseDX extends Model
 
 
         $this->b_EIM = $data['b_EIM'];
-        $this->b_EIM_k = $data['b_EIM_k'];
+        $this->b_EIM_PA = $data['b_EIM_PA'];
+        $this->b_EIM_AxSpA = $data['b_EIM_AxSpA'];
+        $this->b_EIM_ent = $data['b_EIM_ent'];
+        $this->b_EIM_dac = $data['b_EIM_dac'];
+        $this->b_EIM_EN = $data['b_EIM_EN'];
+        $this->b_EIM_PG = $data['b_EIM_PG'];
+        $this->b_EIM_sweet = $data['b_EIM_sweet'];
+        $this->b_EIM_MCD = $data['b_EIM_MCD'];
+        $this->b_EIM_OAU = $data['b_EIM_OAU'];
+        $this->b_EIM_PSV = $data['b_EIM_PSV'];
+        $this->b_EIM_OFG = $data['b_EIM_OFG'];
+        $this->b_EIM_uve = $data['b_EIM_uve'];
+        $this->b_EIM_epi = $data['b_EIM_epi'];
+        $this->b_EIM_scl = $data['b_EIM_scl'];
+        $this->b_EIM_PSC = $data['b_EIM_PSC'];
+        $this->b_EIM_other = $data['b_EIM_other'];
         $this->b_EIM_k_ow = $data['b_EIM_k_ow'];
 
         $this->b_med = $data['b_med'];
@@ -131,7 +152,11 @@ class BaseDX extends Model
         $this->b_5ASA_PR = $data['b_5ASA_PR'] ?? null;
 
         $this->b_aza = $data['b_aza'] ?? null;
+
         $this->b_MTX = $data['b_MTX'] ?? null;
+        $this->b_MTX_IV = $data['b_MTX_IV'] ?? null;
+        $this->b_MTX_PO = $data['b_MTX_PO'] ?? null;
+
         $this->b_tofa = $data['b_tofa'] ?? null;
         $this->b_oza = $data['b_oza'] ?? null;
 
@@ -139,14 +164,42 @@ class BaseDX extends Model
         $this->b_st_high = $data['b_st_high'] ?? null;
         $this->b_st_high_cnt = $data['b_st_high_cnt'] ?? null;
 
-        $b_st_high_d = "{$data['b_st_high_d_y']}-{$data['b_st_high_d_m']}-{$data['b_st_high_d_d']}";
-        $b_st_high_d_replace = str_replace('-', '', $b_st_high_d);
-
-        if (empty($b_st_high_d_replace)) {
-            $b_st_high_d = '';
+        $b_st_high_d1 = "{$data['b_st_high_d1_y']}-{$data['b_st_high_d1_m']}-{$data['b_st_high_d1_d']}";
+        $b_st_high_d1_replace = str_replace('-', '', $b_st_high_d1);
+        if (empty($b_st_high_d1_replace)) {
+            $b_st_high_d1 = '';
         }
 
-        $this->b_st_high_d = $b_st_high_d;
+        $b_st_high_d2 = "{$data['b_st_high_d2_y']}-{$data['b_st_high_d2_m']}-{$data['b_st_high_d2_d']}";
+        $b_st_high_d2_replace = str_replace('-', '', $b_st_high_d2);
+        if (empty($b_st_high_d2_replace)) {
+            $b_st_high_d2 = '';
+        }
+
+        $b_st_high_d3 = "{$data['b_st_high_d3_y']}-{$data['b_st_high_d3_m']}-{$data['b_st_high_d3_d']}";
+        $b_st_high_d3_replace = str_replace('-', '', $b_st_high_d3);
+        if (empty($b_st_high_d3_replace)) {
+            $b_st_high_d3 = '';
+        }
+
+        $b_st_high_d4 = "{$data['b_st_high_d4_y']}-{$data['b_st_high_d4_m']}-{$data['b_st_high_d4_d']}";
+        $b_st_high_d4_replace = str_replace('-', '', $b_st_high_d4);
+        if (empty($b_st_high_d4_replace)) {
+            $b_st_high_d4 = '';
+        }
+
+        $b_st_high_d5 = "{$data['b_st_high_d5_y']}-{$data['b_st_high_d5_m']}-{$data['b_st_high_d5_d']}";
+        $b_st_high_d5_replace = str_replace('-', '', $b_st_high_d5);
+        if (empty($b_st_high_d5_replace)) {
+            $b_st_high_d5 = '';
+        }
+
+        $this->b_st_high_d1 = $b_st_high_d1;
+        $this->b_st_high_d2 = $b_st_high_d2;
+        $this->b_st_high_d3 = $b_st_high_d3;
+        $this->b_st_high_d4 = $b_st_high_d4;
+        $this->b_st_high_d5 = $b_st_high_d5;
+        $this->b_st_d_cnt = $data['b_st_d_cnt'] ?? '0';
 
 
         $this->b_bio = $data['b_bio'] ?? null;
@@ -215,15 +268,37 @@ class BaseDX extends Model
         $this->is_med = (($this->b_med ?? '') == '1');
 
         $this->is_b_5ASA = ($this->b_5ASA == '1');
+        $this->is_b_MTX = ($this->b_MTX == '1');
 
         $this->is_bio = (($this->b_bio ?? '') == '1' && $this->is_med);
 
-        $b_st_high_d = empty($this->b_st_high_d) ? '' : explode('-', $this->b_st_high_d);
+        $this->is_steroid = (($this?->b_st ?? '') == '1');
+        $b_st_high_d1 = empty($this->b_st_high_d1) ? '' : explode('-', $this->b_st_high_d1);
+        $b_st_high_d2 = empty($this->b_st_high_d2) ? '' : explode('-', $this->b_st_high_d2);
+        $b_st_high_d3 = empty($this->b_st_high_d3) ? '' : explode('-', $this->b_st_high_d3);
+        $b_st_high_d4 = empty($this->b_st_high_d4) ? '' : explode('-', $this->b_st_high_d4);
+        $b_st_high_d5 = empty($this->b_st_high_d5) ? '' : explode('-', $this->b_st_high_d5);
 
-        $this->b_st_high_d_y = $b_st_high_d[0] ?? '';
-        $this->b_st_high_d_m = $b_st_high_d[1] ?? '';
-        $this->b_st_high_d_d = $b_st_high_d[2] ?? '';
-        
+        $this->b_st_high_d1_y = $b_st_high_d1[0] ?? '';
+        $this->b_st_high_d1_m = $b_st_high_d1[1] ?? '';
+        $this->b_st_high_d1_d = $b_st_high_d1[2] ?? '';
+
+        $this->b_st_high_d2_y = $b_st_high_d2[0] ?? '';
+        $this->b_st_high_d2_m = $b_st_high_d2[1] ?? '';
+        $this->b_st_high_d2_d = $b_st_high_d2[2] ?? '';
+
+        $this->b_st_high_d3_y = $b_st_high_d3[0] ?? '';
+        $this->b_st_high_d3_m = $b_st_high_d3[1] ?? '';
+        $this->b_st_high_d3_d = $b_st_high_d3[2] ?? '';
+
+        $this->b_st_high_d4_y = $b_st_high_d4[0] ?? '';
+        $this->b_st_high_d4_m = $b_st_high_d4[1] ?? '';
+        $this->b_st_high_d4_d = $b_st_high_d4[2] ?? '';
+
+        $this->b_st_high_d5_y = $b_st_high_d5[0] ?? '';
+        $this->b_st_high_d5_m = $b_st_high_d5[1] ?? '';
+        $this->b_st_high_d5_d = $b_st_high_d5[2] ?? '';
+
         return $this;
     }
 

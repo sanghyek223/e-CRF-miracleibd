@@ -28,8 +28,8 @@
             <td class="text-left ESS-CHK">
                 <x-input.text field="b_lab_WBC" :data="$register->b_lab_WBC" :disabled="$register->is_WBC_na" class="form-item small text-center chk-active" onlydecimal/> x10³/mm³
 
-                <div class="radio-wrap inline ml-10">
-                    <x-input.checkbox field="b_lab_WBC_na" value="1" text="획득되지 않음" :data="$register->b_lab_WBC_na" :active="true" class="target-active ESS-CHK-NONE"/>
+                <div class="checkbox-wrap inline ml-10">
+                    <x-input.checkbox field="b_lab_WBC_na" value="1" text="획득되지 않음" :data="[$register->b_lab_WBC_na]" :active="true" class="target-active ESS-CHK-NONE"/>
                 </div>
             </td>
 
@@ -37,8 +37,8 @@
             <td class="text-left ESS-CHK">
                 <x-input.text field="b_lab_Hb" :data="$register->b_lab_Hb" :disabled="$register->is_Hb_na" class="form-item small text-center chk-active" onlydecimal/> g/dL
 
-                <div class="radio-wrap inline ml-10">
-                    <x-input.checkbox field="b_lab_Hb_na" value="1" text="획득되지 않음" :data="$register->b_lab_Hb_na" :active="true" class="target-active ESS-CHK-NONE"/>
+                <div class="checkbox-wrap inline ml-10">
+                    <x-input.checkbox field="b_lab_Hb_na" value="1" text="획득되지 않음" :data="[$register->b_lab_Hb_na]" :active="true" class="target-active ESS-CHK-NONE"/>
                 </div>
             </td>
         </tr>
@@ -48,8 +48,8 @@
             <td class="text-left ESS-CHK">
                 <x-input.text field="b_lab_ESR" :data="$register->b_lab_ESR" :disabled="$register->is_ESR_na" class="form-item small text-center chk-active" onlydecimal/> mm/hr
 
-                <div class="radio-wrap inline ml-10">
-                    <x-input.checkbox field="b_lab_ESR_na" value="1" text="획득되지 않음" :data="$register->b_lab_ESR_na" :active="true" class="target-active ESS-CHK-NONE"/>
+                <div class="checkbox-wrap inline ml-10">
+                    <x-input.checkbox field="b_lab_ESR_na" value="1" text="획득되지 않음" :data="[$register->b_lab_ESR_na]" :active="true" class="target-active ESS-CHK-NONE"/>
                 </div>
             </td>
 
@@ -57,8 +57,8 @@
             <td class="text-left ESS-CHK">
                 <x-input.text field="b_lab_Alb" :data="$register->b_lab_Alb" :disabled="$register->is_Alb_na" class="form-item small text-center chk-active" onlydecimal/> g/dL
 
-                <div class="radio-wrap inline ml-10">
-                    <x-input.checkbox field="b_lab_Alb_na" value="1" text="획득되지 않음" :data="$register->b_lab_Alb_na" :active="true" class="target-active ESS-CHK-NONE"/>
+                <div class="checkbox-wrap inline ml-10">
+                    <x-input.checkbox field="b_lab_Alb_na" value="1" text="획득되지 않음" :data="[$register->b_lab_Alb_na]" :active="true" class="target-active ESS-CHK-NONE"/>
                 </div>
             </td>
         </tr>
@@ -68,8 +68,8 @@
             <td class="text-left ESS-CHK">
                 <x-input.text field="b_lab_CRP" :data="$register->b_lab_CRP" :disabled="$register->is_CRP_na" class="form-item small text-center chk-active" onlydecimal/> mg/dL
 
-                <div class="radio-wrap inline ml-10">
-                    <x-input.checkbox field="b_lab_CRP_na" value="1" text="획득되지 않음" :data="$register->b_lab_CRP_na" :active="true" class="target-active ESS-CHK-NONE"/>
+                <div class="checkbox-wrap inline ml-10">
+                    <x-input.checkbox field="b_lab_CRP_na" value="1" text="획득되지 않음" :data="[$register->b_lab_CRP_na]" :active="true" class="target-active ESS-CHK-NONE"/>
                 </div>
             </td>
 
@@ -77,8 +77,8 @@
             <td class="text-left ESS-CHK">
                 <x-input.text field="b_lab_FC" :data="$register->b_lab_FC" :disabled="$register->is_FC_na" class="form-item small text-center chk-active" onlydecimal/> μg/g
 
-                <div class="radio-wrap inline ml-10">
-                    <x-input.checkbox field="b_lab_FC_na" value="1" text="획득되지 않음" :data="$register->b_lab_FC_na" :active="true" class="target-active ESS-CHK-NONE"/>
+                <div class="checkbox-wrap inline ml-10">
+                    <x-input.checkbox field="b_lab_FC_na" value="1" text="획득되지 않음" :data="[$register->b_lab_FC_na]" :active="true" class="target-active ESS-CHK-NONE"/>
                 </div>
             </td>
         </tr>
@@ -97,8 +97,8 @@
             <td class="text-left ESS-CHK">
                 <x-input.text field="b_lab_IgG_QN" :data="$register->b_lab_IgG_QN" :disabled="$register->is_IgG_QN_na" class="form-item small text-center chk-active" onlydecimal/> Units
 
-                <div class="radio-wrap inline ml-10">
-                    <x-input.checkbox field="b_lab_IgG_QN_na" value="1" text="획득되지 않음" :data="$register->b_lab_IgG_QN_na" :active="true" class="target-active ESS-CHK-NONE"/>
+                <div class="checkbox-wrap inline ml-10">
+                    <x-input.checkbox field="b_lab_IgG_QN_na" value="1" text="획득되지 않음" :data="[$register->b_lab_IgG_QN_na]" :active="true" class="target-active ESS-CHK-NONE"/>
                 </div>
             </td>
         </tr>
@@ -117,8 +117,8 @@
             <td class="text-left ESS-CHK">
                 <x-input.text field="b_lab_IgA_QN" :data="$register->b_lab_IgA_QN" :disabled="$register->is_IgA_QN_na" class="form-item small text-center chk-active" onlydecimal/> Units
 
-                <div class="radio-wrap inline ml-10">
-                    <x-input.checkbox field="b_lab_IgA_QN_na" value="1" text="획득되지 않음" :data="$register->b_lab_IgA_QN_na" :active="true" class="target-active ESS-CHK-NONE"/>
+                <div class="checkbox-wrap inline ml-10">
+                    <x-input.checkbox field="b_lab_IgA_QN_na" value="1" text="획득되지 않음" :data="[$register->b_lab_IgA_QN_na]" :active="true" class="target-active ESS-CHK-NONE"/>
                 </div>
             </td>
         </tr>
@@ -176,8 +176,8 @@
             <td class="text-left ESS-CHK">
                 <x-input.text field="b_lab_ANCA_QN" :data="$register->b_lab_ANCA_QN" :disabled="$register->is_ANCA_QN_na" class="form-item small text-center chk-active" onlydecimal/> Units
 
-                <div class="radio-wrap inline ml-10">
-                    <x-input.checkbox field="b_lab_ANCA_QN_na" value="1" text="획득되지 않음" :data="$register->b_lab_ANCA_QN_na" :active="true" class="target-active ESS-CHK-NONE"/>
+                <div class="checkbox-wrap inline ml-10">
+                    <x-input.checkbox field="b_lab_ANCA_QN_na" value="1" text="획득되지 않음" :data="[$register->b_lab_ANCA_QN_na]" :active="true" class="target-active ESS-CHK-NONE"/>
                 </div>
             </td>
         </tr>
@@ -187,8 +187,8 @@
             <td class="text-left ESS-CHK">
                 <x-input.text field="b_lab_VitD" :data="$register->b_lab_VitD" :disabled="$register->is_VitD_na" class="form-item small text-center chk-active" onlydecimal/> ng/mL
 
-                <div class="radio-wrap inline ml-10">
-                    <x-input.checkbox field="b_lab_VitD_na" value="1" text="획득되지 않음" :data="$register->b_lab_VitD_na" :active="true" class="target-active ESS-CHK-NONE"/>
+                <div class="checkbox-wrap inline ml-10">
+                    <x-input.checkbox field="b_lab_VitD_na" value="1" text="획득되지 않음" :data="[$register->b_lab_VitD_na]" :active="true" class="target-active ESS-CHK-NONE"/>
                 </div>
             </td>
 
@@ -196,8 +196,8 @@
             <td class="text-left ESS-CHK">
                 <x-input.text field="b_lab_folate" :data="$register->b_lab_folate" :disabled="$register->is_folate_na" class="form-item small text-center chk-active" onlydecimal/> ng/mL
 
-                <div class="radio-wrap inline ml-10">
-                    <x-input.checkbox field="b_lab_folate_na" value="1" text="획득되지 않음" :data="$register->b_lab_folate_na" :active="true" class="target-active ESS-CHK-NONE"/>
+                <div class="checkbox-wrap inline ml-10">
+                    <x-input.checkbox field="b_lab_folate_na" value="1" text="획득되지 않음" :data="[$register->b_lab_folate_na]" :active="true" class="target-active ESS-CHK-NONE"/>
                 </div>
             </td>
         </tr>
@@ -207,8 +207,8 @@
             <td class="text-left ESS-CHK">
                 <x-input.text field="b_lab_B12" :data="$register->b_lab_B12" :disabled="$register->is_B12_na" class="form-item small text-center chk-active" onlydecimal/> pg/mL
 
-                <div class="radio-wrap inline ml-10">
-                    <x-input.checkbox field="b_lab_B12_na" value="1" text="획득되지 않음" :data="$register->b_lab_B12_na" :active="true" class="target-active ESS-CHK-NONE"/>
+                <div class="checkbox-wrap inline ml-10">
+                    <x-input.checkbox field="b_lab_B12_na" value="1" text="획득되지 않음" :data="[$register->b_lab_B12_na]" :active="true" class="target-active ESS-CHK-NONE"/>
                 </div>
             </td>
 
@@ -269,6 +269,46 @@
                     @foreach($labConfig['b_lab_TcDc_del'] as $key => $val)
                         <x-input.radio field="b_lab_TcDc_del" value="{{ $key }}" :text="$val" :data="$register->b_lab_TcDc_del"/>
                     @endforeach
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <th scope="row">Hematocrit</th>
+            <td class="text-left">
+                <x-input.text field="b_lab_Hct" :data="$register->b_lab_Hct" :disabled="$register->is_Hct_na" class="form-item small text-center chk-active" onlydecimal/> %
+
+                <div class="checkbox-wrap inline ml-10">
+                    <x-input.checkbox field="b_lab_Hct_na" value="1" text="획득되지 않음" :data="[$register->b_lab_Hct_na]" :active="true" class="target-active ESS-CHK-NONE"/>
+                </div>
+            </td>
+
+            <th scope="row">Ferritin</th>
+            <td class="text-left">
+                <x-input.text field="b_lab_ferr" :data="$register->b_lab_ferr" :disabled="$register->is_ferr_na" class="form-item small text-center chk-active" onlydecimal/> ng/mL
+
+                <div class="checkbox-wrap inline ml-10">
+                    <x-input.checkbox field="b_lab_ferr_na" value="1" text="획득되지 않음" :data="[$register->b_lab_ferr_na]" :active="true" class="target-active ESS-CHK-NONE"/>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <th scope="row">Iron</th>
+            <td class="text-left">
+                <x-input.text field="b_lab_iron" :data="$register->b_lab_iron" :disabled="$register->is_iron_na" class="form-item small text-center chk-active" onlydecimal/> μg/dL
+
+                <div class="checkbox-wrap inline ml-10">
+                    <x-input.checkbox field="b_lab_iron_na" value="1" text="획득되지 않음" :data="[$register->b_lab_iron_na]" :active="true" class="target-active ESS-CHK-NONE"/>
+                </div>
+            </td>
+
+            <th scope="row">TIBC</th>
+            <td class="text-left">
+                <x-input.text field="b_lab_TIBC" :data="$register->b_lab_TIBC" :disabled="$register->is_TIBC_na" class="form-item small text-center chk-active" onlydecimal/> μg/dL
+
+                <div class="checkbox-wrap inline ml-10">
+                    <x-input.checkbox field="b_lab_TIBC_na" value="1" text="획득되지 않음" :data="[$register->b_lab_TIBC_na]" :active="true" class="target-active ESS-CHK-NONE"/>
                 </div>
             </td>
         </tr>

@@ -8,6 +8,7 @@ use App\Models\BaseIMG;
 use App\Models\BaseLAB;
 use App\Models\BaseNTR;
 use App\Models\BaseEVN;
+use App\Models\BaseMEMO;
 use App\Services\AppServices;
 use Illuminate\Http\Request;
 
@@ -33,6 +34,7 @@ class BASEServices extends AppServices
             'LAB' => $patient->BaseLAB,
             'NTR' => $patient->BaseNTR,
             'EVN' => $patient->BaseEVN,
+            'MEMO' => $patient->BaseMEMO,
             default => notFoundRedirect(),
         };
 
@@ -66,6 +68,9 @@ class BASEServices extends AppServices
                 
             case 'EVN-update':
                 return $this->EVNUpdate($request);
+
+            case 'MEMO-update':
+                return $this->MEMOUpdate($request);
 
             default:
                 return notFoundRedirect();
@@ -221,13 +226,30 @@ class BASEServices extends AppServices
             $evn->setByData($request);
             $evn->update();
 
-            $this->dbCommit('영양 진자 설문 저장');
+            $this->dbCommit('영양 인자 설문 저장');
 
-            $nextRoute = route('register.OUT.upsert', ['tab' => 'MED', 'regist_num' => $patient->regist_num]);
-            $location = ($request->next)
-                ? $this->ajaxActionLocation('replace', $nextRoute)
-                : $this->ajaxActionLocation('reload');
+            $location = $this->ajaxActionLocation('reload');
+            return $this->returnJsonData('location', $location);
+        } catch (\Exception $e) {
+            return $this->dbRollback($e);
+        }
+    }
 
+    private function MEMOUpdate(Request $request)
+    {
+        $this->transaction();
+
+        try {
+            $patient = $this->getPatient($request);
+            $decrypt_sid = deCryptString($request->sid);
+
+            $evn = $patient->BaseMEMO()->findOrFail($decrypt_sid);
+            $evn->setByData($request);
+            $evn->update();
+
+            $this->dbCommit('Memo 저장');
+
+            $location = $this->ajaxActionLocation('reload');
             return $this->returnJsonData('location', $location);
         } catch (\Exception $e) {
             return $this->dbRollback($e);

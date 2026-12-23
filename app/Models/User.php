@@ -52,7 +52,9 @@ class User extends Authenticatable
             $this->org_code = trim($data['org_code']);
             $this->uid = trim($data['uid']);
             $this->name_kr = trim($data['name_kr']);
+
             $this->passwordChange($first_pw);
+            $this->initial_password = 'Y';
         }
 
         $this->email = trim($data['email']);
@@ -62,8 +64,11 @@ class User extends Authenticatable
     public function setByData($data)
     {
         $this->email = trim($data['email']);
-        $this->passwordChange($data['new_pwd']);
-        $this->initial_password = null;
+        
+        if (!empty($data['new_pwd'])) {
+            $this->passwordChange($data['new_pwd']);
+            $this->initial_password = null; // 회원정보 비밀번호 수정시 초기화 
+        }
     }
 
     public function hospital()

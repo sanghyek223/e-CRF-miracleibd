@@ -11,7 +11,7 @@
     */
 
     $data = $data ?? '';
-    $disabled = ($disabled ?? false);
+    $exceptAttributes = ['data', 'field'];
 @endphp
 
-<textarea id="{{ $field }}" name="{{ $field }}" {{ $attributes }} @if($disabled) disabled @endif>{{ $data }}</textarea>
+<textarea id="{{ $field }}" name="{{ $field }}" {{ $attributes }} {{ $attributes->except($exceptAttributes) }}>{{ $data }}</textarea>

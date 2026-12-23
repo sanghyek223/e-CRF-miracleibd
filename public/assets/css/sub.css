@@ -610,12 +610,14 @@
     display: block;
     color: #f11313;
 }
+.cst-table .btn.btn-detail-del,
 .inner-tbl .btn.btn-detail-del {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 15px;
     height: 15px;
+    margin: 0 2px;
     font-family: 'Pretendard', sans-serif;
     font-size: 13px;
     font-weight: 900;
@@ -623,6 +625,7 @@
     color: #fff;
     background: #f11313;
     border-radius: 100%;
+    vertical-align: middle;
 }
 
 .confirm-box {

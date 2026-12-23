@@ -85,7 +85,7 @@
             <td colspan="3" class="text-left ESS-CHK">
                 <div class="checkbox-wrap n5">
                     @foreach($imgConfig['FU_inv_seg'] as $key => $val)
-                        <x-input.checkbox field="{{ $key }}" value="1" :text="$val" :data="$register->{$key}"/>
+                        <x-input.checkbox field="{{ $key }}" value="1" :text="$val" :data="[$register->{$key}]"/>
                     @endforeach
                 </div>
             </td>

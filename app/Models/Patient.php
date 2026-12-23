@@ -163,6 +163,11 @@ class Patient extends Model
         return $this->hasOne(BaseEVN::class, 'regist_num', 'regist_num');
     }
 
+    public function BaseMEMO()
+    {
+        return $this->hasOne(BaseMEMO::class, 'regist_num', 'regist_num');
+    }
+
     public function BaseIMG()
     {
         return $this->hasOne(BaseIMG::class, 'regist_num', 'regist_num');
@@ -223,6 +228,7 @@ class Patient extends Model
                 'LAB' => $this->BaseLAB ?? (new BaseLAB()),
                 'NTR' => $this->BaseNTR ?? (new BaseNTR()),
                 'EVN' => $this->BaseEVN ?? (new BaseEVN()),
+                'MEMO' => $this->BaseMEMO ?? (new BaseMEMO()),
             ];
         }
 
@@ -401,6 +407,9 @@ class Patient extends Model
 
                     case 'EVN':
                         return $this->BaseEVN->status;
+
+                    case 'MEMO':
+                        return $this->BaseMEMO->status;
 
                     default:
                         return '';

@@ -43,7 +43,7 @@
                     <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker" data-target="b_NTR_survey_d" data-maxdate="{{ now()->format('Y-m-d') }}" style="display: {{ (!$register->is_survey || $register->is_survey_uk) ? 'none' : '' }}">
 
                     <div class="checkbox-wrap inline ml-10">
-                        <x-input.checkbox field="b_NTR_survey_d_uk" value="1" text="Unknown" :data="$register->b_NTR_survey_d_uk" :active="true" class="target-active ESS-CHK-NONE {{ !$register->is_survey ? 'NONE-CLICK' : '' }}"/>
+                        <x-input.checkbox field="b_NTR_survey_d_uk" value="1" text="Unknown" :data="[$register->b_NTR_survey_d_uk]" :active="true" class="target-active ESS-CHK-NONE {{ !$register->is_survey ? 'NONE-CLICK' : '' }}"/>
                     </div>
                 </div>
             </td>
@@ -118,7 +118,7 @@
                                     <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker" data-target="b_NTR_Tx_d" data-maxdate="{{ now()->format('Y-m-d') }}" style="display: {{ ($register->b_NTR_Tx_k == '0' || $register->is_Tx_d_uk) ? 'none' : '' }}">
 
                                     <div class="checkbox-wrap inline ml-10">
-                                        <x-input.checkbox field="b_NTR_Tx_d_uk" value="1" text="Unknown" :data="$register->b_NTR_Tx_d_uk" :active2="true" class="target-box-active ESS-CHK-NONE"/>
+                                        <x-input.checkbox field="b_NTR_Tx_d_uk" value="1" text="Unknown" :data="[$register->b_NTR_Tx_d_uk]" :active2="true" class="target-box-active ESS-CHK-NONE"/>
                                     </div>
                                 </div>
                             </div>

@@ -124,6 +124,18 @@ class BaseLAB extends Model
 
         $this->b_lab_TcDc_del = $data['b_lab_TcDc_del'];
 
+        $this->b_lab_Hct = $data['b_lab_Hct'];
+        $this->b_lab_Hct_na = $data['b_lab_Hct_na'];
+
+        $this->b_lab_ferr = $data['b_lab_ferr'];
+        $this->b_lab_ferr_na = $data['b_lab_ferr_na'];
+
+        $this->b_lab_iron = $data['b_lab_iron'];
+        $this->b_lab_iron_na = $data['b_lab_iron_na'];
+
+        $this->b_lab_TIBC = $data['b_lab_TIBC'];
+        $this->b_lab_TIBC_na = $data['b_lab_TIBC_na'];
+
         // 입력상태
         $this->status = empty($data['status']) ? 'I' : 'C';
     }
@@ -142,6 +154,10 @@ class BaseLAB extends Model
         $this->is_VitD_na = !empty($this->b_lab_VitD_na); // Vitamin D N/A 체크 유무
         $this->is_folate_na = !empty($this->b_lab_folate_na); // Folate N/A 체크 유무
         $this->is_B12_na = !empty($this->b_lab_B12_na); // Vitamin B12 N/A 체크 유무
+        $this->is_Hct_na = !empty($this->b_lab_Hct_na); // Hematocrit N/A 체크 유무
+        $this->is_ferr_na = !empty($this->b_lab_ferr_na); // Ferritin N/A 체크 유무
+        $this->is_iron_na = !empty($this->b_lab_iron_na); // Iron N/A 체크 유무
+        $this->is_TIBC_na = !empty($this->b_lab_TIBC_na); // TIBC N/A 체크 유무
 
         return $this;
     }

@@ -212,6 +212,7 @@ class FuBX extends Model
         }
 
         $this->FU_feces_dt = $FU_feces_dt;
+        $this->FU_feces_dt_na = $data['FU_feces_dt_na'];
 
         // 혈액 검체 획득일
         $FU_bl_dt = "{$data['FU_bl_d_y']}-{$data['FU_bl_d_m']}-{$data['FU_bl_d_d']}";
@@ -222,6 +223,7 @@ class FuBX extends Model
         }
 
         $this->FU_bl_dt = $FU_bl_dt;
+        $this->FU_bl_dt_na = $data['FU_bl_dt_na'];
 
         // 조직 검체 획득일
         $FU_Bx_dt = "{$data['FU_Bx_d_y']}-{$data['FU_Bx_d_m']}-{$data['FU_Bx_d_d']}";
@@ -232,6 +234,7 @@ class FuBX extends Model
         }
 
         $this->FU_Bx_dt = $FU_Bx_dt;
+        $this->FU_Bx_dt_na = $data['FU_Bx_dt_na'];
 
         $this->FU_acq_norm_cnt = $data['FU_acq_norm_cnt'];
         $this->FU_acq_lesn_cnt = $data['FU_acq_lesn_cnt'];
@@ -316,19 +319,22 @@ class FuBX extends Model
         $this->FU_feces_d_y = $FU_feces_dt[0] ?? '';
         $this->FU_feces_d_m = $FU_feces_dt[1] ?? '';
         $this->FU_feces_d_d = $FU_feces_dt[2] ?? '';
+        $this->is_FU_feces_dt_na = ($this->FU_feces_dt_na == '1'); // 대변검체획득일 - N/A (획득되지 않음)
 
         $FU_bl_dt = empty($this->FU_bl_dt) ? '' : explode('-', $this->FU_bl_dt);
 
         $this->FU_bl_d_y = $FU_bl_dt[0] ?? '';
         $this->FU_bl_d_m = $FU_bl_dt[1] ?? '';
         $this->FU_bl_d_d = $FU_bl_dt[2] ?? '';
+        $this->is_FU_bl_dt_na = ($this->FU_bl_dt_na == '1'); // 혈액검체획득일 - N/A (획득되지 않음)
 
         $FU_Bx_dt = empty($this->FU_Bx_dt) ? '' : explode('-', $this->FU_Bx_dt);
 
         $this->FU_Bx_d_y = $FU_Bx_dt[0] ?? '';
         $this->FU_Bx_d_m = $FU_Bx_dt[1] ?? '';
         $this->FU_Bx_d_d = $FU_Bx_dt[2] ?? '';
-
+        $this->is_FU_Bx_dt_na = ($this->FU_Bx_dt_na == '1'); // 조직검체획득일 - N/A (획득되지 않음)
+        
         $this->is_Rectum = ($this->FU_Bx_Rectum == '1'); // 조직 채취 부위 - Rectum
         $this->is_Scolon = ($this->FU_Bx_Scolon == '1'); // 조직 채취 부위 - S colon
         $this->is_Dcolon = ($this->FU_Bx_Dcolon == '1'); // 조직 채취 부위 - D colon

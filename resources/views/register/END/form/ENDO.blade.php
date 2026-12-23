@@ -73,7 +73,7 @@
                         </div>
 
                         <div class="checkbox-wrap">
-                            <x-input.checkbox field="end_UC_atypical" value="1" text="Atypical feature" :data="$register->end_UC_atypical"/>
+                            <x-input.checkbox field="end_UC_atypical" value="1" text="Atypical feature" :data="[$register->end_UC_atypical]"/>
                         </div>
                     </td>
 

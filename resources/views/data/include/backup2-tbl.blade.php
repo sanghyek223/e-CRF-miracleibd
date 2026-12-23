@@ -28,13 +28,13 @@
     <tr>
         <th scope="row" rowspan="4" class="bg-gray">
             <div class="checkbox-wrap text-center">
-                <x-input.checkbox id="backup2_FU" field="backup2_FU" value="Y" :data="$rawData?->backup2_FU" :click="$click" class="backup-chk"/>
+                <x-input.checkbox id="backup2_FU" field="backup2_FU" value="Y" :data="[$rawData?->backup2_FU]" :click="$click" class="backup-chk"/>
             </div>
         </th>
         <th scope="row" rowspan="4" class="text-left">{{ $registerConfig['type']['FU']['name'] }}</th>
         <td class="text-left">
             <div class="checkbox-wrap">
-                <x-input.checkbox id="backup2_FU_BX" field="backup2_FU_BX" value="Y" :text="$registerConfig['tab']['FU']['BX']" :data="$rawData?->backup2_FU_BX" :click="$click" class="backup-chk backup2-FU"/>
+                <x-input.checkbox id="backup2_FU_BX" field="backup2_FU_BX" value="Y" :text="$registerConfig['tab']['FU']['BX']" :data="[$rawData?->backup2_FU_BX]" :click="$click" class="backup-chk backup2-FU"/>
             </div>
         </td>
         <td rowspan="4">{{ number_format($backup2_count) }} 건</td>
@@ -43,7 +43,7 @@
     <tr>
         <td class="text-left">
             <div class="checkbox-wrap">
-                <x-input.checkbox id="backup2_FU_LAB" field="backup2_FU_LAB" value="Y" :text="$registerConfig['tab']['FU']['LAB']" :data="$rawData?->backup2_FU_LAB" :click="$click" class="backup-chk backup2-FU"/>
+                <x-input.checkbox id="backup2_FU_LAB" field="backup2_FU_LAB" value="Y" :text="$registerConfig['tab']['FU']['LAB']" :data="[$rawData?->backup2_FU_LAB]" :click="$click" class="backup-chk backup2-FU"/>
             </div>
         </td>
     </tr>
@@ -51,7 +51,7 @@
     <tr>
         <td class="text-left">
             <div class="checkbox-wrap">
-                <x-input.checkbox id="backup2_FU_ENDO" field="backup2_FU_ENDO" value="Y" :text="$registerConfig['tab']['FU']['ENDO']" :data="$rawData?->backup2_FU_ENDO" :click="$click" class="backup-chk backup2-FU"/>
+                <x-input.checkbox id="backup2_FU_ENDO" field="backup2_FU_ENDO" value="Y" :text="$registerConfig['tab']['FU']['ENDO']" :data="[$rawData?->backup2_FU_ENDO]" :click="$click" class="backup-chk backup2-FU"/>
             </div>
         </td>
     </tr>
@@ -59,7 +59,7 @@
     <tr>
         <td class="text-left">
             <div class="checkbox-wrap">
-                <x-input.checkbox id="backup2_FU_IMG" field="backup2_FU_IMG" value="Y" :text="$registerConfig['tab']['FU']['IMG']" :data="$rawData?->backup2_FU_IMG" :click="$click" class="backup-chk backup2-FU"/>
+                <x-input.checkbox id="backup2_FU_IMG" field="backup2_FU_IMG" value="Y" :text="$registerConfig['tab']['FU']['IMG']" :data="[$rawData?->backup2_FU_IMG]" :click="$click" class="backup-chk backup2-FU"/>
             </div>
         </td>
     </tr>

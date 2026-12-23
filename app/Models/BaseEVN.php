@@ -105,6 +105,7 @@ class BaseEVN extends Model
         $this->b_EVN_PH2q_4 = $data['b_EVN_PH2q_4'];
         $this->b_EVN_PH2q_5 = $data['b_EVN_PH2q_5'];
         $this->b_EVN_PH2q_6 = $data['b_EVN_PH2q_6'];
+        $this->b_EVN_PH2q_7 = $data['b_EVN_PH2q_7'];
 
         $this->b_EVN_PH3q_1 = $data['b_EVN_PH3q_1'];
         $this->b_EVN_PH3q_2 = $data['b_EVN_PH3q_2'];
@@ -113,6 +114,7 @@ class BaseEVN extends Model
         $this->b_EVN_PH3q_5 = $data['b_EVN_PH3q_5'];
         $this->b_EVN_PH3q_6 = $data['b_EVN_PH3q_6'];
         $this->b_EVN_PH3q_7 = $data['b_EVN_PH3q_7'];
+        $this->b_EVN_PH3q_8 = $data['b_EVN_PH3q_8'];
 
         // 반려 동물
         $this->b_EVN_P1q = $data['b_EVN_P1q'];
@@ -169,7 +171,10 @@ class BaseEVN extends Model
 
         // 약제 사용력
         $this->b_EVN_M1q = $data['b_EVN_M1q'];
+        $this->b_EVN_M1q_2w = $data['b_EVN_M1q_2w'];
+        
         $this->b_EVN_M1q_1 = $data['b_EVN_M1q_1'] ?? null;
+        $this->b_EVN_M1q_2 = $data['b_EVN_M1q_2'] ?? null;
 
         $this->b_EVN_M2q = $data['b_EVN_M2q'];
         $this->b_EVN_M2q_1 = $data['b_EVN_M2q_1'] ?? null;

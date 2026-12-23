@@ -1390,7 +1390,7 @@ $(document).on("keyup", "input[onlyNumber]", function () {
     let num = $(this).val().replace(/[^0-9]/g, "");
 
     // 0으로 시작후 뒤에 숫자 들어오면 앞의 0 제거
-    num = num.replace(/^0+(\d)/, "$1");
+    // num = num.replace(/^0+(\d)/, "$1");
 
     $(this).val(num);
 });

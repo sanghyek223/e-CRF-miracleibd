@@ -33,9 +33,9 @@
                     <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker" data-target="b_img_d" data-maxdate="{{ now()->format('Y-m-d') }}" style="display: {{ $register->is_img_uk ? 'none' : '' }}">
 
                     <div class="checkbox-wrap inline ml-10">
-                        <x-input.checkbox field="b_img_d_NP" value="1" text="Not performed" :data="$register->b_img_d_NP" :active="true" class="target-active ESS-CHK-NONE"/>
-                        <x-input.checkbox field="b_img_d_NA" value="1" text="Not applicable" :data="$register->b_img_d_NA" :active="true" class="target-active ESS-CHK-NONE"/>
-                        <x-input.checkbox field="b_img_d_uk" value="1" text="Unknown" :data="$register->b_img_d_uk" :active="true" class="target-active ESS-CHK-NONE"/>
+                        <x-input.checkbox field="b_img_d_NP" value="1" text="Not performed" :data="[$register->b_img_d_NP]" :active="true" class="target-active ESS-CHK-NONE"/>
+                        <x-input.checkbox field="b_img_d_NA" value="1" text="Not applicable" :data="[$register->b_img_d_NA]" :active="true" class="target-active ESS-CHK-NONE"/>
+                        <x-input.checkbox field="b_img_d_uk" value="1" text="Unknown" :data="[$register->b_img_d_uk]" :active="true" class="target-active ESS-CHK-NONE"/>
                     </div>
                 </div>
             </td>
@@ -105,7 +105,7 @@
             <td colspan="3" class="text-left ESS-CHK">
                 <div class="checkbox-wrap n5">
                     @foreach($imgConfig['b_inv_seg'] as $key => $val)
-                        <x-input.checkbox field="{{ $key }}" value="1" :text="$val" :data="$register->{$key}"/>
+                        <x-input.checkbox field="{{ $key }}" value="1" :text="$val" :data="[$register->{$key}]"/>
                     @endforeach
                 </div>
             </td>

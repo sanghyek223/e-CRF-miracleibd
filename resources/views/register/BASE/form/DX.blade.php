@@ -10,6 +10,7 @@
     $eim_display = $register->is_eim ? '' : 'none';
     $med_display = $register->is_med ? '' : 'none';
     $bio_display = $register->is_bio ? '' : 'none';
+    $steroid_display = $register->is_steroid ? '' : 'none';
 @endphp
 
 @include('register.include.status')
@@ -94,6 +95,38 @@
             </td>
         </tr>
 
+        <tr>
+            <th scope="row">
+                NUDT
+            </th>
+            <td class="text-left ESS-CHK">
+                <div class="radio-wrap">
+                    @foreach($dxConfig['b_NUDT'] as $key => $val)
+                        <x-input.radio field="b_NUDT" value="{{ $key }}" :text="$val" :data="$register->b_NUDT"/>
+                    @endforeach
+
+                    <div>
+                        유전자형: <x-input.text field="b_NUDT_type" :data="$register->b_NUDT_type" class="form-item small text-center"/>
+                    </div>
+                </div>
+            </td>
+
+            <th scope="row">
+                TPMT
+            </th>
+            <td class="text-left ESS-CHK">
+                <div class="radio-wrap">
+                    @foreach($dxConfig['b_TPMT'] as $key => $val)
+                        <x-input.radio field="b_TPMT" value="{{ $key }}" :text="$val" :data="$register->b_TPMT"/>
+                    @endforeach
+
+                    <div>
+                        유전자형: <x-input.text field="b_TPMT_type" :data="$register->b_TPMT_type" class="form-item small text-center"/>
+                    </div>
+                </div>
+            </td>
+        </tr>
+
         <tr class="uc-tr" style="display: {{ $uc_display }}">
             <th colspan="4" class="active">UC</th>
         </tr>
@@ -108,7 +141,7 @@
                 </div>
 
                 <div class="checkbox-wrap">
-                    <x-input.checkbox field="b_UC_atypical" value="1" text="Atypical feature" class="ESS-CHK-NONE" :data="$register->b_UC_atypical"/>
+                    <x-input.checkbox field="b_UC_atypical" value="1" text="Atypical feature" class="ESS-CHK-NONE" :data="[$register->b_UC_atypical]"/>
                 </div>
             </td>
 
@@ -213,18 +246,18 @@
         <tr class="eim-tr" style="display: {{ $eim_display }}">
             <th scope="row">장외증상</th>
             <td colspan="3" class="text-left ESS-CHK">
-                <div class="radio-wrap n4">
+                <div class="checkbox-wrap n4">
                     @foreach($dxConfig['b_EIM_k'] as $key => $val)
-                        @break($key == '16')
-                        <x-input.radio field="b_EIM_k" value="{{ $key }}" :text="$val" :data="$register->b_EIM_k"/>
+                        @break($key == 'b_EIM_other')
+                        <x-input.checkbox field="{{ $key }}" value="1" :text="$val" :data="[$register->{$key}]"/>
                     @endforeach
                 </div>
 
-                <div class="radio-wrap">
+                <div class="checkbox-wrap">
                     @foreach($dxConfig['b_EIM_k'] as $key => $val)
-                        @continue($key != '16')
-                        <x-input.radio field="b_EIM_k" value="{{ $key }}" :text="$val" :data="$register->b_EIM_k"/>
-                        <x-input.text field="b_EIM_k_ow" :data="$register->b_EIM_k_ow" :disabled="$register->b_EIM_k != '16'" class="form-item large"/>
+                        @continue($key != 'b_EIM_other')
+                        <x-input.checkbox field="{{ $key }}" value="1" :text="$val" :data="[$register->{$key}]"/>
+                        <x-input.text field="b_EIM_k_ow" :data="$register->b_EIM_k_ow" :disabled="$register->{$key} != '1'" class="form-item large"/>
                     @endforeach
                 </div>
             </td>
@@ -253,8 +286,8 @@
                         <x-input.radio field="b_5ASA" value="{{ $key }}" :text="$val" :data="$register->b_5ASA"/>
                     @endforeach
 
-                    (<x-input.checkbox field="b_5ASA_PO" value="{{ $key }}" text="경구약" :data="$register->b_5ASA_PO" class="b_5ASA-check" :disabled="!$register->is_b_5ASA" :checked="!is_null($register->b_5ASA_PO)"/>
-                    <x-input.checkbox field="b_5ASA_PR" value="{{ $key }}" text="좌약" :data="$register->b_5ASA_PR"  class="b_5ASA-check" :disabled="!$register->is_b_5ASA" :checked="!is_null($register->b_5ASA_PR)"/>)
+                    (<x-input.checkbox field="b_5ASA_PO" value="{{ $key }}" text="경구약" :data="[$register->b_5ASA_PO]" class="b_5ASA-check" :disabled="!$register->is_b_5ASA"/>
+                    <x-input.checkbox field="b_5ASA_PR" value="{{ $key }}" text="좌약" :data="[$register->b_5ASA_PR]"  class="b_5ASA-check" :disabled="!$register->is_b_5ASA"/>)
                 </div>
             </td>
 
@@ -275,10 +308,18 @@
                     @foreach($registerConfig['yn'] as $key => $val)
                         <x-input.radio field="b_MTX" value="{{ $key }}" :text="$val" :data="$register->b_MTX"/>
                     @endforeach
+
+                    (<x-input.checkbox field="b_MTX_IV" value="{{ $key }}" text="IV/SQ" :data="[$register->b_MTX_IV]" class="b_MTX-check" :disabled="!$register->is_b_MTX"/>
+                    <x-input.checkbox field="b_MTX_PO" value="{{ $key }}" text="PO" :data="[$register->b_MTX_PO]"  class="b_MTX-check" :disabled="!$register->is_b_MTX"/>)
                 </div>
             </td>
 
-            <th scope="row">Steroid</th>
+            <th scope="row">
+                Steroid
+                <button type="button" class="btn btn-small color-type3 st-high-tag add-steroid-date" title="추가" style="margin-top: -5px;margin-left: 5px; display: {{  $steroid_display }}">
+                    투여일 추가
+                </button>
+            </th>
             <td class="text-left ESS-CHK">
                 <div class="radio-wrap">
                     @foreach($registerConfig['yn'] as $key => $val)
@@ -286,18 +327,34 @@
                     @endforeach
                 </div>
 
-                <div class="form-group date mt-10 b_st-detail" style="display: {{ $register->b_st != '1' ? 'none' : '' }}">
-                    <div class="radio-wrap">
-                        <x-input.checkbox field="b_st_high" value="1" text="고용량 투여" class="ESS-CHK-NONE" :data="$register->b_st_high"/>
-                    </div>
-
-                    ( 투여 횟수: <x-input.text field="b_st_high_cnt" value="1" class="form-item line small text-center" :data="$register->b_st_high_cnt" :disabled="$register?->b_st_high != '1'"/> 회,
-                    시기:
-                    <x-input.text field="b_st_high_d_y" :data="$register->b_st_high_d_y" class="form-item line small text-center dateY" maxlength="4" onlynumber :disabled="$register?->b_st_high != '1'"/> /
-                    <x-input.text field="b_st_high_d_m" :data="$register->b_st_high_d_m" class="form-item line small text-center dateM" maxlength="2" onlynumber :disabled="$register?->b_st_high != '1'"/> /
-                    <x-input.text field="b_st_high_d_d" :data="$register->b_st_high_d_d" class="form-item line small text-center dateD" maxlength="2" onlynumber :disabled="$register?->b_st_high != '1'"/>
-                    <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker b_st_high_d_calendar" data-target="b_st_high_d" data-maxdate="{{ now()->format('Y-m-d') }}">
+                <div class="checkbox-wrap mt-10 st-high-tag" style="display: {{ $steroid_display }}">
+                    <x-input.checkbox field="b_st_high" value="1" text="고용량 투여" class="ESS-CHK-NONE" :data="[$register->b_st_high]"/>
                 </div>
+
+                <div class="form-group mt-5 st-high-tag" style="display: {{ $steroid_display }}">
+                    - 투여 횟수: <x-input.text field="b_st_high_cnt" value="1" class="form-item line small text-center" :data="$register->b_st_high_cnt"/> 회
+                </div>
+
+                @for($i = 1; $i <= $dxConfig['st_high_max']; $i++)
+                    @continue($i != 1 && ($register?->b_st_d_cnt ?? 0) < $i)
+                    @php
+                        $field_b_st_target = "b_st_high_d{$i}";
+                        $field_b_st_high_y = "b_st_high_d{$i}_y";
+                        $field_b_st_high_m = "b_st_high_d{$i}_m";
+                        $field_b_st_high_d = "b_st_high_d{$i}_d";
+                    @endphp
+                    <div @class(['form-group date mt-5 st-high-date', 'st-high-tag' => $i == 1]) style="display: {{ $steroid_display }}">
+                        - 투여일:
+                        <x-input.text field="{{ $field_b_st_high_y }}" :data="$register->{$field_b_st_high_d}" class="form-item line small text-center dateY" maxlength="4" onlynumber/> /
+                        <x-input.text field="{{ $field_b_st_high_m }}" :data="$register->{$field_b_st_high_m}" class="form-item line small text-center dateM" maxlength="2" onlynumber/> /
+                        <x-input.text field="{{ $field_b_st_high_d }}" :data="$register->{$field_b_st_high_d}" class="form-item line small text-center dateD" maxlength="2" onlynumber/>
+                        <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker" data-target="{{ $field_b_st_target }}" data-maxdate="{{ now()->format('Y-m-d') }}">
+
+                        @if($i !== 1)
+                            <a href="javascript:void(0);" class="btn btn-detail-del del-steroid-date" title="삭제">−</a>
+                        @endif
+                    </div>
+                @endfor
             </td>
         </tr>
 
@@ -366,6 +423,12 @@
 
         function submitAction(next = false) {
             let ajaxData = newFormData(form);
+
+            const b_st_d_cnt = $(form).find('input[name=b_st]:checked').val() == '1'
+                ? $(form).find('.st-high-date').length
+                : 0;
+
+            ajaxData.append('b_st_d_cnt', b_st_d_cnt);
             ajaxData.append('b_bio_cnt', $(form).find('.bio-detail-tr').length);
 
             if (next) {
@@ -468,7 +531,7 @@
             $(form).find('#b_BMI').val(bmi);
         });
 
-        $(document).on('change', `${form} #b_UC_atypical`, function () {
+        $(document).on('change', `${form} input[name=b_UC_atypical]`, function () {
             const checked = $(this).is(':checked');
             const target = $(form).find('.atypical-tr');
 
@@ -513,11 +576,11 @@
             validateEssChk();
         });
 
-        $(document).on('change', `${form} input[name=b_EIM_k]`, function () {
-            const value = $(form).find('input[name=b_EIM_k]:checked').val() || '';
+        $(document).on('change', `${form} input[name=b_EIM_other]`, function () {
+            const checked = $(form).find('input[name=b_EIM_other]').is(':checked');
             const target = $(form).find('#b_EIM_k_ow');
 
-            if (value === '16') {
+            if (checked) {
                 target.removeAttr('disabled');
             } else {
                 target.attr('disabled', true).val('');
@@ -554,6 +617,20 @@
             validateEssChk();
         });
 
+        $(document).on('change', `${form} input[name=b_MTX]`, function () {
+            const value = $(form).find('input[name=b_MTX]:checked').val() || '';
+            const target = $(form).find('.b_MTX-check');
+
+            if (parseInt(value) === 1) {
+                target.removeAttr('disabled');
+            } else {
+                target.prop('checked', false);
+                target.attr('disabled', true);
+            }
+
+            validateEssChk();
+        });
+
         $(document).on('change', `${form} input[name=b_bio]`, function () {
             const value = $(form).find('input[name=b_bio]:checked').val() || '';
             const target = $(form).find('.bio-tr');
@@ -570,33 +647,81 @@
 
         $(document).on('change', `${form} input[name=b_st]`, function () {
             const value = $(form).find('input[name=b_st]:checked').val() || '';
-            const target = $(form).find('.b_st-detail');
+            const target = $(form).find('.st-high-tag');
+            const target2 = $(form).find('.st-high-date:not(.st-high-tag)');
 
             if (parseInt(value) === 1) {
                 target.show();
             } else {
                 target.hide();
                 target.find('input[type=text]').val('');
-                target.find('input[type=checkbox]').prop('checked', false).change();
+                target.find('input[type=checkbox]').prop('checked', false);
+
+                target2.remove();
             }
 
-            validateEssChk();
+            resetSteroidDateIndex();
         });
 
-        $(document).on('change', `${form} #b_st_high`, function () {
-            const checked = $(this).is(':checked');
-            const target = $(form).find('.b_st-detail');
-            const calendar = $(form).find('.b_st_high_d_calendar');
+        function resetSteroidDateIndex() {
 
-            if (checked) {
-                calendar.show();
-                target.find('input[type=text]').removeAttr('disabled');
-            } else {
-                calendar.hide();
-                target.find('input[type=text]').attr('disabled', true).val('');
+            $(form).find('.st-high-date').each(function (index) {
+                const target = `b_st_high_d${index + 1}`;
+                const $this = $(this);
+
+                $this.find('.dateY').attr({
+                    id: `${target}_y`,
+                    name: `${target}_y`
+                });
+
+                $this.find('.dateM').attr({
+                    id: `${target}_m`,
+                    name: `${target}_m`
+                });
+
+                $this.find('.dateD').attr({
+                    id: `${target}_d`,
+                    name: `${target}_d`
+                });
+
+                $this.find('.target-replace-datepicker').data('target', target);
+            });
+
+            callTargetReplaceDatePicker();
+            validateEssChk();
+        }
+
+        $(document).on('click', `${form} .add-steroid-date`, function () {
+            const $form = $(this).closest('form');
+
+            // 최대 5개까지만 노출
+            if ($form.find('.st-high-date:visible').length >= {{ $dxConfig['st_high_max'] }}) {
+                alert('투여일은 최대 {{ $dxConfig['st_high_max'] }}개까지 추가 가능합니다.');
+                return;
             }
 
-            validateEssChk();
+            const $target = $form.find('.st-high-date');
+            const $clone = $target.first().clone();
+
+            $clone.removeClass('st-high-tag').removeAttr('style');
+            $clone.find('input').val('');
+
+            if (!$clone.find('.del-steroid-date').length) {
+                $clone.append(`
+                    <a href="javascript:void(0);"
+                       class="btn btn-detail-del del-steroid-date"
+                       title="삭제">−</a>
+                `);
+            }
+
+            $clone.insertAfter($target.last()).show();
+
+            resetSteroidDateIndex();
+        });
+
+        $(document).on('click', `${form} .del-steroid-date`, function () {
+            $(this).closest('.st-high-date').remove();
+            resetSteroidDateIndex();
         });
 
         $(document).on('click', `${form} .bio-detail-add`, function () {

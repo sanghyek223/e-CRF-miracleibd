@@ -30,7 +30,7 @@
                                         <div class="checkbox-wrap">
                                             @foreach($hospitals as $row)
                                                 @continue($row->org_code === $my_org_code)
-                                                <x-input.checkbox3 id="org_code_{{ $row->sid }}" field="org_code" value="{{ $row->org_code }}" :text="$row->org_name" :checked="in_array($row->org_code, request()->input('org_code', []))"/>
+                                                <x-input.checkbox id="org_code_{{ $row->sid }}" field="org_code[]" value="{{ $row->org_code }}" :text="$row->org_name" :checked="in_array($row->org_code, request()->input('org_code', []))"/>
                                             @endforeach
                                         </div>
                                     </td>
@@ -54,9 +54,9 @@
                                 <tr>
                                     <th scope="row">성별</th>
                                     <td colspan="3" class="text-left">
-                                        <div class="checkbox-wrap">
+                                        <div class="radio-wrap">
                                             @foreach($patientConfig['sex'] as $key => $val)
-                                                <x-input.checkbox3 id="sex_{{ $key }}" field="sex" value="{{ $key }}" :text="$val" :checked="in_array($key, request()->input('sex', []))"/>
+                                                <x-input.checkbox id="sex_{{ $key }}" field="sex" value="{{ $key }}" :text="$val" :checked="in_array($key, request()->input('sex', []))"/>
                                             @endforeach
                                         </div>
                                     </td>
@@ -78,7 +78,7 @@
                                     <td colspan="3" class="text-left">
                                         <div class="checkbox-wrap">
                                             @foreach($registerConfig['BASE']['DX']['IBD_type'] as $key => $val)
-                                                <x-input.checkbox3 id="IBD_type_{{ $key }}" field="IBD_type" value="{{ $key }}" :text="$val" :checked="in_array($key, request()->input('IBD_type', []))"/>
+                                                <x-input.checkbox id="IBD_type_{{ $key }}" field="IBD_type[]" value="{{ $key }}" :text="$val" :checked="in_array($key, request()->input('IBD_type', []))"/>
                                             @endforeach
                                         </div>
                                     </td>
@@ -220,7 +220,7 @@
             );
         });
     </script>
-    
+
     <script src="{{ asset('script/data-backup.js') }}"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/streamsaver@2.0.6/StreamSaver.min.js"></script>

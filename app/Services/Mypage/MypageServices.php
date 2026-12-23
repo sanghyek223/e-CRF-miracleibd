@@ -356,6 +356,21 @@ class MypageServices extends AppServices
 
             $this->dbCommit('회원정보 수정');
 
+            if (!empty($request->new_pwd)) {
+                // 관리자도 로그인 중인데 관리자와 사용자가 같을경우 관리자도 로그아웃 처리
+                if (auth('admin')->check() && (auth('admin')->id() == auth('web')->id())) {
+                    auth('admin')->logout();
+                }
+
+                auth('web')->logout();
+
+                return $this->returnJsonData('alert', [
+                    'case' => true,
+                    'msg' => "비밀번호가 변경 되었습니다.\n재로그인 해주세요.",
+                    'location' => $this->ajaxActionLocation('replace', url('/')),
+                ]);
+            }
+
             return $this->returnJsonData('alert', [
                 'case' => true,
                 'msg' => '수정 되었습니다.',

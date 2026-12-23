@@ -44,7 +44,7 @@
                     <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker" data-target="b_EVN_survey_d" data-maxdate="{{ now()->format('Y-m-d') }}" style="display: {{ $disabled_survey_d ? 'none' : '' }}">
 
                     <div class="checkbox-wrap inline ml-10">
-                        <x-input.checkbox field="b_EVN_survey_d_uk" value="1" text="Unknown" :data="$register->b_EVN_survey_d_uk" :active="true" class="target-active ESS-CHK-NONE {{ !$register->is_survey_y ? 'NONE-CLICK' : '' }}"/>
+                        <x-input.checkbox field="b_EVN_survey_d_uk" value="1" text="Unknown" :data="[$register->b_EVN_survey_d_uk]" :active="true" class="target-active ESS-CHK-NONE {{ !$register->is_survey_y ? 'NONE-CLICK' : '' }}"/>
                     </div>
                 </div>
             </td>
@@ -217,7 +217,7 @@
             <td colspan="2" class="text-left ESS-CHK">
                 <div class="checkbox-wrap n4">
                     @foreach($evnConfig['b_EVN_PH2q'] as $key => $val)
-                        <x-input.checkbox field="{{ $key }}" value="1" :text="$val" :data="$register->{$key}"/>
+                        <x-input.checkbox field="{{ $key }}" value="1" :text="$val" :data="[$register->{$key}]"/>
                     @endforeach
                 </div>
             </td>
@@ -230,7 +230,7 @@
             <td colspan="2" class="text-left ESS-CHK">
                 <div class="checkbox-wrap n4">
                     @foreach($evnConfig['b_EVN_PH3q'] as $key => $val)
-                        <x-input.checkbox field="{{ $key }}" value="1" :text="$val" :data="$register->{$key}"/>
+                        <x-input.checkbox field="{{ $key }}" value="1" :text="$val" :data="[$register->{$key}]"/>
                     @endforeach
                 </div>
             </td>
@@ -277,10 +277,10 @@
                 <div class="checkbox-wrap n4">
                     @foreach($evnConfig['b_EVN_P1q'] as $key => $val)
                         @if($key != 'b_EVN_P1q_6')
-                            <x-input.checkbox field="{{ $key }}" value="1" :text="$val" :data="$register->{$key}" class="P1q-chk"/>
+                            <x-input.checkbox field="{{ $key }}" value="1" :text="$val" :data="[$register->{$key}]" class="P1q-chk"/>
                         @else
                             <div class="target-box">
-                                <x-input.checkbox2 field="{{ $key }}" value="1" :text="$val" :data="$register->{$key}" :active2="false" class="target-box-active P1q-chk"/>
+                                <x-input.checkbox2 field="{{ $key }}" value="1" :text="$val" :data="[$register->{$key}]" :active2="false" class="target-box-active P1q-chk"/>
                                 <x-input.text field="b_EVN_P1q_6_ow" :data="$register->b_EVN_P1q_6_ow" :disabled="empty($register->{$key})" class="form-item w-60p chk-active"/>
                             </div>
                         @endif
@@ -325,10 +325,10 @@
                 <div class="checkbox-wrap n4">
                     @foreach($evnConfig['b_EVN_P2q'] as $key => $val)
                         @if($key != 'b_EVN_P2q_6')
-                            <x-input.checkbox field="{{ $key }}" value="1" :text="$val" :data="$register->{$key}" class="P2q-chk"/>
+                            <x-input.checkbox field="{{ $key }}" value="1" :text="$val" :data="[$register->{$key}]" class="P2q-chk"/>
                         @else
                             <div class="target-box">
-                                <x-input.checkbox2 field="{{ $key }}" value="1" :text="$val" :data="$register->{$key}" :active2="false" class="target-box-active P2q-chk"/>
+                                <x-input.checkbox2 field="{{ $key }}" value="1" :text="$val" :data="[$register->{$key}]" :active2="false" class="target-box-active P2q-chk"/>
                                 <x-input.text field="b_EVN_P2q_6_ow" :data="$register->b_EVN_P2q_6_ow" :disabled="empty($register->{$key})" class="form-item w-60p chk-active"/>
                             </div>
                         @endif
@@ -546,6 +546,8 @@
                     @foreach($registerConfig['yn2'] as $key => $val)
                         <x-input.radio field="b_EVN_M1q" value="{{ $key }}" :text="$val" :data="$register->b_EVN_M1q"/>
                     @endforeach
+
+                    <x-input.checkbox field="b_EVN_M1q_2w" value="1" text="2주 이상" :data="[$register->b_EVN_M1q_2w]" :disabled="$register->b_EVN_M1q != '1'" class="target-active ESS-CHK-NONE"/>
                 </div>
             </td>
         </tr>
@@ -556,6 +558,19 @@
             </th>
             <td colspan="2" class="text-left ESS-CHK">
                 <x-input.text field="b_EVN_M1q_1" :data="$register->b_EVN_M1q_1" class="form-item small text-center" onlynumber/> 개월
+            </td>
+        </tr>
+
+        <tr class="M1q-2w-tr" style="display: {{ $register?->b_EVN_M1q == '1' ? '' : 'none' }}">
+            <th scope="row" colspan="2" class="text-left pl-30">
+                1-2. 항생제 복용 후 설사로 치료받은 병력
+            </th>
+            <td colspan="2" class="text-left ESS-CHK">
+                <div class="radio-wrap">
+                    @foreach($registerConfig['yn2'] as $key => $val)
+                        <x-input.radio field="b_EVN_M1q_2" value="{{ $key }}" :text="$val" :data="$register->b_EVN_M1q_2"/>
+                    @endforeach
+                </div>
             </td>
         </tr>
 
@@ -691,7 +706,7 @@
                     <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker" data-target="b_EVN_C1q_1_d" data-maxdate="{{ now()->format('Y-m-d') }}" style="display: {{ $disabled_C1q_1_d ? 'none' : '' }}">
 
                     <div class="checkbox-wrap inline ml-10">
-                        <x-input.checkbox field="b_EVN_C1q_1_uk" value="1" text="Unknown" :data="$register->b_EVN_C1q_1_uk" :active="true" class="target-active ESS-CHK-NONE"/>
+                        <x-input.checkbox field="b_EVN_C1q_1_uk" value="1" text="Unknown" :data="[$register->b_EVN_C1q_1_uk]" :active="true" class="target-active ESS-CHK-NONE"/>
                     </div>
                 </div>
             </td>
@@ -889,13 +904,31 @@
 
         $(document).on('change', `${form} input[name=b_EVN_M1q]`, function () {
             const value = $(form).find('input[name=b_EVN_M1q]:checked').val() || '';
+            const b_EVN_M1q_2w = $(form).find('input[name=b_EVN_M1q_2w]');
             const target = $(form).find('.M1q-tr');
 
             if (value == '1') {
                 target.show();
+                b_EVN_M1q_2w.prop('disabled', false);
             } else {
                 target.find('input[type=text]').val('');
                 target.hide();
+
+                b_EVN_M1q_2w.prop('disabled', true).trigger('change');
+            }
+
+            validateEssChk();
+        });
+
+        $(document).on('change', `${form} input[name=b_EVN_M1q_2w]`, function () {
+            const checked = $(this).is(':checked');
+            const target = $(form).find('.M1q-2w-tr');
+
+            if (checked) {
+                target.show();
+            } else {
+                target.hide();
+                target.find('input[type=radio]').prop('checked', false);
             }
 
             validateEssChk();
