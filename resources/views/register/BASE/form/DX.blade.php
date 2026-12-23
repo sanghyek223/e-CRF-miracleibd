@@ -336,7 +336,7 @@
                 </div>
 
                 @for($i = 1; $i <= $dxConfig['st_high_max']; $i++)
-                    @continue($i != 1 && ($register?->b_st_d_cnt ?? 0) < $i)
+                    @continue($i != 1 && $register->b_st_d_cnt < $i)
                     @php
                         $field_b_st_target = "b_st_high_d{$i}";
                         $field_b_st_high_y = "b_st_high_d{$i}_y";
@@ -692,7 +692,7 @@
         }
 
         $(document).on('click', `${form} .add-steroid-date`, function () {
-            const $form = $(this).closest('form');
+            const $form = $(form);
 
             // 최대 5개까지만 노출
             if ($form.find('.st-high-date:visible').length >= {{ $dxConfig['st_high_max'] }}) {
@@ -704,7 +704,7 @@
             const $clone = $target.first().clone();
 
             $clone.removeClass('st-high-tag').removeAttr('style');
-            $clone.find('input').val('');
+            $clone.find('input[type=text]').val('');
 
             if (!$clone.find('.del-steroid-date').length) {
                 $clone.append(`
@@ -714,7 +714,7 @@
                 `);
             }
 
-            $clone.insertAfter($target.last()).show();
+            $clone.insertAfter($target.last());
 
             resetSteroidDateIndex();
         });

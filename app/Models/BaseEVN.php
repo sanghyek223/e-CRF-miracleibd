@@ -186,16 +186,54 @@ class BaseEVN extends Model
 
         // COVID 19 (코로나19 바이러스 감염증)
         $this->b_EVN_C1q = $data['b_EVN_C1q'];
-        $this->b_EVN_C1q_1_uk = $data['b_EVN_C1q_1_uk'] ?? null;
 
         $b_EVN_C1q_1_d = "{$data['b_EVN_C1q_1_d_y']}-{$data['b_EVN_C1q_1_d_m']}-{$data['b_EVN_C1q_1_d_d']}"; // 설문지 작성일자
         $b_EVN_C1q_1_d_replace = str_replace('-', '', $b_EVN_C1q_1_d);
-
         if (empty($b_EVN_C1q_1_d_replace)) {
             $b_EVN_C1q_1_d = '';
         }
 
+        $this->b_EVN_C1q_1_uk = $data['b_EVN_C1q_1_uk'] ?? null;
         $this->b_EVN_C1q_1_d = $b_EVN_C1q_1_d;
+
+        $b_EVN_C1q_2_d = "{$data['b_EVN_C1q_2_d_y']}-{$data['b_EVN_C1q_2_d_m']}-{$data['b_EVN_C1q_2_d_d']}"; // 설문지 작성일자
+        $b_EVN_C1q_2_d_replace = str_replace('-', '', $b_EVN_C1q_2_d);
+        if (empty($b_EVN_C1q_2_d_replace)) {
+            $b_EVN_C1q_2_d = '';
+        }
+
+        $this->b_EVN_C1q_2_uk = $data['b_EVN_C1q_2_uk'] ?? null;
+        $this->b_EVN_C1q_2_d = $b_EVN_C1q_2_d;
+
+        $b_EVN_C1q_3_d = "{$data['b_EVN_C1q_3_d_y']}-{$data['b_EVN_C1q_3_d_m']}-{$data['b_EVN_C1q_3_d_d']}"; // 설문지 작성일자
+        $b_EVN_C1q_3_d_replace = str_replace('-', '', $b_EVN_C1q_3_d);
+        if (empty($b_EVN_C1q_3_d_replace)) {
+            $b_EVN_C1q_3_d = '';
+        }
+
+        $this->b_EVN_C1q_3_uk = $data['b_EVN_C1q_3_uk'] ?? null;
+        $this->b_EVN_C1q_3_d = $b_EVN_C1q_3_d;
+
+        $b_EVN_C1q_4_d = "{$data['b_EVN_C1q_4_d_y']}-{$data['b_EVN_C1q_4_d_m']}-{$data['b_EVN_C1q_4_d_d']}"; // 설문지 작성일자
+        $b_EVN_C1q_4_d_replace = str_replace('-', '', $b_EVN_C1q_4_d);
+        if (empty($b_EVN_C1q_4_d_replace)) {
+            $b_EVN_C1q_4_d = '';
+        }
+
+        $this->b_EVN_C1q_4_uk = $data['b_EVN_C1q_4_uk'] ?? null;
+        $this->b_EVN_C1q_4_d = $b_EVN_C1q_4_d;
+
+        $b_EVN_C1q_5_d = "{$data['b_EVN_C1q_5_d_y']}-{$data['b_EVN_C1q_5_d_m']}-{$data['b_EVN_C1q_5_d_d']}"; // 설문지 작성일자
+        $b_EVN_C1q_5_d_replace = str_replace('-', '', $b_EVN_C1q_5_d);
+        if (empty($b_EVN_C1q_5_d_replace)) {
+            $b_EVN_C1q_5_d = '';
+        }
+
+        $this->b_EVN_C1q_5_uk = $data['b_EVN_C1q_5_uk'] ?? null;
+        $this->b_EVN_C1q_5_d = $b_EVN_C1q_5_d;
+
+        $this->b_EVN_C1q_cnt = $data['b_EVN_C1q_cnt'];
+
         $this->b_EVN_C2q = $data['b_EVN_C2q'];
 
         // 입력상태
@@ -238,12 +276,31 @@ class BaseEVN extends Model
 
         // COVID 19 (코로나19 바이러스 감염증)
         $this->is_C1q_y = ($this->b_EVN_C1q == '1'); // 1. COVID 19에 감염된 적이 있나요? - 예
-        $this->is_C1q_1_uk = ($this->b_EVN_C1q_1_uk == '1'); // 1-1. COVID 19에 감염되었다면 감염이 확인된 일자는 언제인가요? (확진일 기준) Unknown 체크
+        
         $b_EVN_C1q_1_d = empty($this->b_EVN_C1q_1_d) ? '' : explode('-', $this->b_EVN_C1q_1_d);
-
         $this->b_EVN_C1q_1_d_y = $b_EVN_C1q_1_d[0] ?? '';
         $this->b_EVN_C1q_1_d_m = $b_EVN_C1q_1_d[1] ?? '';
         $this->b_EVN_C1q_1_d_d = $b_EVN_C1q_1_d[2] ?? '';
+
+        $b_EVN_C1q_2_d = empty($this->b_EVN_C1q_2_d) ? '' : explode('-', $this->b_EVN_C1q_2_d);
+        $this->b_EVN_C1q_2_d_y = $b_EVN_C1q_2_d[0] ?? '';
+        $this->b_EVN_C1q_2_d_m = $b_EVN_C1q_2_d[1] ?? '';
+        $this->b_EVN_C1q_2_d_d = $b_EVN_C1q_2_d[2] ?? '';
+
+        $b_EVN_C1q_3_d = empty($this->b_EVN_C1q_3_d) ? '' : explode('-', $this->b_EVN_C1q_3_d);
+        $this->b_EVN_C1q_3_d_y = $b_EVN_C1q_3_d[0] ?? '';
+        $this->b_EVN_C1q_3_d_m = $b_EVN_C1q_3_d[1] ?? '';
+        $this->b_EVN_C1q_3_d_d = $b_EVN_C1q_3_d[2] ?? '';
+
+        $b_EVN_C1q_4_d = empty($this->b_EVN_C1q_4_d) ? '' : explode('-', $this->b_EVN_C1q_4_d);
+        $this->b_EVN_C1q_4_d_y = $b_EVN_C1q_4_d[0] ?? '';
+        $this->b_EVN_C1q_4_d_m = $b_EVN_C1q_4_d[1] ?? '';
+        $this->b_EVN_C1q_4_d_d = $b_EVN_C1q_4_d[2] ?? '';
+
+        $b_EVN_C1q_5_d = empty($this->b_EVN_C1q_5_d) ? '' : explode('-', $this->b_EVN_C1q_5_d);
+        $this->b_EVN_C1q_5_d_y = $b_EVN_C1q_5_d[0] ?? '';
+        $this->b_EVN_C1q_5_d_m = $b_EVN_C1q_5_d[1] ?? '';
+        $this->b_EVN_C1q_5_d_d = $b_EVN_C1q_5_d[2] ?? '';
 
         return $this;
     }

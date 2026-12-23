@@ -109,9 +109,26 @@
             if (parseInt(value) === 1) {
                 target.show();
             } else {
+                $(form).find('.v-list-tr').not(':first').remove();
+
                 target.hide();
                 target.find('input[type=text]').val('');
                 target.find('input[type=radio]').prop('checked', false);
+                target.find('input[type=checkbox]').prop('checked', false);
+            }
+
+            validateEssChk();
+        });
+
+        $(document).on('change', `${form} .v-list-checkbox`, function () {
+            const checked = $(this).is(':checked');
+            const target = $(this).closest('tr').find('.v-er-date');
+
+            if (checked) {
+                target.show();
+            } else {
+                target.hide();
+                target.find('input[type=text]').val('');
             }
 
             validateEssChk();

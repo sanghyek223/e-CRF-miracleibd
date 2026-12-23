@@ -81,26 +81,42 @@ class OutV extends Model
 
         // ER/Admission 리스트
         for ($i = 1; $i <= $vConfig['v_list_max']; $i++) {
+            /* 필드 */
             $radio_field = "out_visit{$i}_k";
+            $checkbox_field = "out_visit{$i}_er";
             $text_field = "out_visit{$i}_w";
             $date_field = "out_visit{$i}_d";
+            $er_date_field = "out_visit{$i}_er_d";
 
+            /* 데이터 추출 */
             $out_visit_k = $data[$radio_field] ?? '';
+            $out_visit_er = $data[$checkbox_field] ?? '';
             $out_visit_w = $data[$text_field] ?? '';
-            $out_visit_d_y = $data["out_visit{$i}_d_y"] ?? '';
-            $out_visit_d_m = $data["out_visit{$i}_d_m"] ?? '';
-            $out_visit_d_d = $data["out_visit{$i}_d_d"] ?? '';
 
+            $out_visit_d_y = $data["{$date_field}_y"] ?? '';
+            $out_visit_d_m = $data["{$date_field}_m"] ?? '';
+            $out_visit_d_d = $data["{$date_field}_d"] ?? '';
             $out_visit_d = "{$out_visit_d_y}-{$out_visit_d_m}-{$out_visit_d_d}";
             $out_visit_d_replace = str_replace('-', '', $out_visit_d);
-
             if (empty($out_visit_d_replace)) {
                 $out_visit_d = '';
             }
 
+            $out_visit_er_d_y = $data["{$er_date_field}_y"] ?? '';
+            $out_visit_er_d_m = $data["{$er_date_field}_m"] ?? '';
+            $out_visit_er_d_d = $data["{$er_date_field}_d"] ?? '';
+            $out_visit_er_d = "{$out_visit_er_d_y}-{$out_visit_er_d_m}-{$out_visit_er_d_d}";
+            $out_visit_d_replace = str_replace('-', '', $out_visit_er_d);
+            if (empty($out_visit_d_replace)) {
+                $out_visit_er_d = '';
+            }
+
+            /* 매핑 */
             $this->{$radio_field} = $is_visit_y ? $out_visit_k : null;
+            $this->{$checkbox_field} = $is_visit_y ? $out_visit_er : null;
             $this->{$text_field} = $is_visit_y ? $out_visit_w : null;
             $this->{$date_field} = $is_visit_y ? $out_visit_d : null;
+            $this->{$er_date_field} = $is_visit_y ? $out_visit_er_d : null;
         }
 
         // 입력상태

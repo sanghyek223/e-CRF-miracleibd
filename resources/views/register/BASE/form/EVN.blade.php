@@ -676,7 +676,10 @@
 
         <thead>
         <tr>
-            <th scope="col" colspan="4">COVID 19 (코로나19 바이러스 감염증)</th>
+            <th scope="col" colspan="4">
+                COVID 19 (코로나19 바이러스 감염증)
+                <button type="button" class="btn btn-small color-type3 add-covid" title="추가" style="margin-top: -2px;margin-left: 5px;">확진일 추가</button>
+            </th>
         </tr>
         </thead>
 
@@ -694,23 +697,32 @@
             </td>
         </tr>
 
-        <tr class="C1q-tr" style="display: {{ $register->is_C1q_y ? '' : 'none' }}">
-            <th scope="row" colspan="2" class="text-left pl-30">
-                1-1. COVID 19에 감염되었다면 감염이 확인된 일자는 언제인가요? (확진일 기준)
-            </th>
-            <td colspan="2" class="text-left ESS-CHK">
-                <div class="form-group date survey-date">
-                    <x-input.text field="b_EVN_C1q_1_d_y" :data="$register->b_EVN_C1q_1_d_y" :disabled="$disabled_C1q_1_d" class="form-item line small text-center dateY chk-active" maxlength="4" onlynumber/> /
-                    <x-input.text field="b_EVN_C1q_1_d_m" :data="$register->b_EVN_C1q_1_d_m" :disabled="$disabled_C1q_1_d" class="form-item line small text-center dateM chk-active" maxlength="2" onlynumber/> /
-                    <x-input.text field="b_EVN_C1q_1_d_d" :data="$register->b_EVN_C1q_1_d_d" :disabled="$disabled_C1q_1_d" class="form-item line small text-center dateD chk-active" maxlength="2" onlynumber/>
-                    <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker" data-target="b_EVN_C1q_1_d" data-maxdate="{{ now()->format('Y-m-d') }}" style="display: {{ $disabled_C1q_1_d ? 'none' : '' }}">
+        @for ($i = 1; $i <= $evnConfig['covid_max']; $i++)
+            @continue($i != 1 && $register->b_EVN_C1q_cnt < $i)
+            @php
+                $field_covid_common = "b_EVN_C1q_{$i}";
+                $field_covid_d_y = "{$field_covid_common}_d_y";
+                $field_covid_d_m = "{$field_covid_common}_d_m";
+                $field_covid_d_d = "{$field_covid_common}_d_d";
+                $field_covid_uk = "{$field_covid_common}_uk";
+                $field_covid_uk_checked = $register?->{$field_covid_uk} == '1';
+            @endphp
+            <tr class="C1q-tr" style="display: {{ $register->is_C1q_y ? '' : 'none' }}">
+                <th scope="row" colspan="2" class="text-left pl-30">1-1. COVID 19에 감염되었다면 감염이 확인된 일자는 언제인가요? (확진일 기준)</th>
+                <td colspan="2" class="text-left ESS-CHK">
+                    <div class="form-group date survey-date">
+                        <x-input.text field="{{ $field_covid_d_y }}" :data="$register->{$field_covid_d_y}" :disabled="$field_covid_uk_checked" class="form-item line small text-center dateY chk-active" maxlength="4" onlynumber/> /
+                        <x-input.text field="{{ $field_covid_d_m }}" :data="$register->{$field_covid_d_m}" :disabled="$field_covid_uk_checked" class="form-item line small text-center dateM chk-active" maxlength="2" onlynumber/> /
+                        <x-input.text field="{{ $field_covid_d_d }}" :data="$register->{$field_covid_d_d}" :disabled="$field_covid_uk_checked" class="form-item line small text-center dateD chk-active" maxlength="2" onlynumber/>
+                        <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker" data-target="{{ $field_covid_common }}_d" data-maxdate="{{ now()->format('Y-m-d') }}" style="display: {{ $field_covid_uk_checked ? 'none' : '' }}">
 
-                    <div class="checkbox-wrap inline ml-10">
-                        <x-input.checkbox field="b_EVN_C1q_1_uk" value="1" text="Unknown" :data="[$register->b_EVN_C1q_1_uk]" :active="true" class="target-active ESS-CHK-NONE"/>
+                        <div class="checkbox-wrap inline ml-10">
+                            <x-input.checkbox field="{{ $field_covid_uk }}" value="1" text="Unknown" :data="[$register->{$field_covid_uk}]" :active="true" class="target-active C1q-uk ESS-CHK-NONE"/>
+                        </div>
                     </div>
-                </div>
-            </td>
-        </tr>
+                </td>
+            </tr>
+        @endfor
 
         <tr>
             <th scope="row" colspan="2" class="text-left">
@@ -734,8 +746,14 @@
             validateEssChk();
         });
 
+        window.onload = function () {
+            resetCovidIndex();
+        }
+
         function submitAction(next = false) {
             let ajaxData = newFormData(form);
+
+            ajaxData.append('b_EVN_C1q_cnt', $(form).find('.C1q-tr').length);
 
             if (next) {
                 ajaxData.append('next', true);
@@ -948,6 +966,84 @@
             validateEssChk();
         });
 
+        function resetCovidIndex() {
+
+            $(form).find('.C1q-tr').each(function (index) {
+                const no = index + 1;
+                const target = `b_EVN_C1q_${no}`;
+                const $this = $(this);
+
+                if (no != 1) {
+                    let th_text = `1-${no}. COVID 19에 감염되었다면 감염이 확인된 일자는 언제인가요? [${no}차] `;
+
+                    th_text += `
+                    <a href="javascript:void(0);"
+                       class="btn btn-detail-del del-covid"
+                       title="삭제">−</a>`
+
+                    $this.find('th').html(th_text);
+                }
+
+                $this.find('.dateY').attr({
+                    id: `${target}_d_y`,
+                    name: `${target}_d_y`
+                });
+
+                $this.find('.dateY').attr({
+                    id: `${target}_d_y`,
+                    name: `${target}_d_y`
+                });
+
+                $this.find('.dateM').attr({
+                    id: `${target}_d_m`,
+                    name: `${target}_d_m`
+                });
+
+                $this.find('.dateD').attr({
+                    id: `${target}_d_d`,
+                    name: `${target}_d_d`
+                });
+
+                $this.find('input[type=checkbox]').attr({
+                    id: `${target}_uk`,
+                    name: `${target}_uk`
+                });
+
+                $this.find('.target-replace-datepicker').data('target', `${target}_d`);
+            });
+
+            callTargetReplaceDatePicker();
+            validateEssChk();
+        }
+
+        $(document).on('click', `${form} .add-covid`, function () {
+            const $form = $(form);
+            const $target = $form.find('.C1q-tr');
+            const length = $target.length;
+
+            // 최대 5개까지만 노출
+            if (length >= {{ $evnConfig['covid_max'] }}) {
+                alert('확진일은 최대 {{ $evnConfig['covid_max'] }}개까지 추가 가능합니다.');
+                return;
+            }
+
+            const no = length + 1;
+            const $clone = $target.first().clone();
+
+            $clone.removeAttr('style');
+            $clone.find('input[type=text]').prop('disabled', false).val('');
+            $clone.find('input[type=checkbox]').prop('checked', false);
+
+            $clone.insertAfter($target.last());
+
+            resetCovidIndex();
+        });
+
+        $(document).on('click', `${form} .del-covid`, function () {
+            $(this).closest('.C1q-tr').remove();
+            resetCovidIndex();
+        })
+
         $(document).on('change', `${form} input[name=b_EVN_C1q]`, function () {
             const value = $(form).find('input[name=b_EVN_C1q]:checked').val() || '';
             const target = $(form).find('.C1q-tr');
@@ -955,9 +1051,22 @@
             if (value == '1') {
                 target.show();
             } else {
-                target.find('#b_EVN_C1q_1_uk').prop('checked', false).trigger('change');
                 target.hide();
+                target.find('.C1q-uk').prop('checked', false).trigger('change');
+
+                target.slice(1).remove();
             }
+
+            validateEssChk();
+        });
+
+        $(document).on('change', `${form} .C1q-uk`, function () {
+            const checked = $(this).is(':checked');
+            const target = $(this).closest('td').find('.target-replace-datepicker');
+
+            checked
+                ? target.hide()
+                : target.show();
 
             validateEssChk();
         });
