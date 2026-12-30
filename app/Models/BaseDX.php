@@ -96,6 +96,8 @@ class BaseDX extends Model
         }
 
         $this->IBD_d = $IBD_d;
+//        $this->IBD_d_unknown = $data['IBD_d_unknown'];
+
         $this->IBD_age = $data['IBD_age'];
         $this->IBD_type = $data['IBD_type'];
 
@@ -258,6 +260,7 @@ class BaseDX extends Model
         $this->IBD_d_y = $IBD_d[0] ?? '';
         $this->IBD_d_m = $IBD_d[1] ?? '';
         $this->IBD_d_d = $IBD_d[2] ?? '';
+//        $this->is_IBD_d_unknown = (($this->IBD_d_unknown ?? '') == '1');
 
         $this->b_bio_cnt = (int)($this->b_bio_cnt ?? 0);
 

@@ -36,16 +36,20 @@
             <th scope="row">진단일</th>
             <td class="text-left ESS-CHK">
                 <div class="form-group date">
-                    <x-input.text field="IBD_d_y" :data="$register->IBD_d_y" class="form-item line small text-center dateY date-calc" maxlength="4" onlynumber/> /
-                    <x-input.text field="IBD_d_m" :data="$register->IBD_d_m" class="form-item line small text-center dateM date-calc" maxlength="2" onlynumber/> /
-                    <x-input.text field="IBD_d_d" :data="$register->IBD_d_d" class="form-item line small text-center dateD date-calc" maxlength="2" onlynumber/>
+                    <x-input.text field="IBD_d_y" :data="$register->IBD_d_y" :disabled="$register->is_IBD_d_unknown" class="form-item line small text-center dateY IBD-date date-calc" maxlength="4" onlynumber/> /
+                    <x-input.text field="IBD_d_m" :data="$register->IBD_d_m" :disabled="$register->is_IBD_d_unknown" class="form-item line small text-center dateM IBD-date date-calc" maxlength="2" onlynumber/> /
+                    <x-input.text field="IBD_d_d" :data="$register->IBD_d_d" :disabled="$register->is_IBD_d_unknown" class="form-item line small text-center dateD IBD-date date-calc" maxlength="2" onlynumber/>
                     <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker date-calc" data-target="IBD_d" data-maxdate="{{ now()->format('Y-m-d') }}">
+
+                    <div class="checkbox-wrap inline ml-10">
+                        <x-input.checkbox field="IBD_d_unknown" value="1" text="Unknown" :data="[$register->IBD_d_unknown]" class="ESS-CHK-NONE"/>
+                    </div>
                 </div>
             </td>
 
             <th scope="row">진단 시 나이</th>
             <td class="text-left ESS-CHK">
-                만 <x-input.text field="IBD_age" :data="$register->IBD_age" class="form-item small text-center" readonly style="background-color: #ffffff"/> 세
+                만 <x-input.text field="IBD_age" :data="$register->IBD_age" :disabled="$register->is_IBD_d_unknown" class="form-item small text-center" readonly style="background-color: #ffffff"/> 세
             </td>
         </tr>
 
@@ -345,7 +349,7 @@
                     @endphp
                     <div @class(['form-group date mt-5 st-high-date', 'st-high-tag' => $i == 1]) style="display: {{ $steroid_display }}">
                         - 투여일:
-                        <x-input.text field="{{ $field_b_st_high_y }}" :data="$register->{$field_b_st_high_d}" class="form-item line small text-center dateY" maxlength="4" onlynumber/> /
+                        <x-input.text field="{{ $field_b_st_high_y }}" :data="$register->{$field_b_st_high_y}" class="form-item line small text-center dateY" maxlength="4" onlynumber/> /
                         <x-input.text field="{{ $field_b_st_high_m }}" :data="$register->{$field_b_st_high_m}" class="form-item line small text-center dateM" maxlength="2" onlynumber/> /
                         <x-input.text field="{{ $field_b_st_high_d }}" :data="$register->{$field_b_st_high_d}" class="form-item line small text-center dateD" maxlength="2" onlynumber/>
                         <img src="/assets/image/icon/ic_cal.png" alt="" class="target-replace-datepicker" data-target="{{ $field_b_st_target }}" data-maxdate="{{ now()->format('Y-m-d') }}">
@@ -479,6 +483,22 @@
             $(form).find('#IBD_age').val(age);
             validateEssChk();
         }
+
+        $(document).on('change', `${form} input[name=IBD_d_unknown]`, function () {
+            const checked = $(this).is(':checked');
+            const target_date = $(form).find('.IBD-date');
+            const target_age = $(form).find('#IBD_age');
+
+            if (checked) {
+                target_date.val('');
+                target_age.val('');
+            }
+
+            target_date.prop('disabled', checked);
+            target_age.prop('disabled', checked);
+
+            validateEssChk();
+        });
 
         $(document).on('change', `${form} input[name=IBD_type]`, function () {
             const type = $(form).find('input[name=IBD_type]:checked').val() || '';

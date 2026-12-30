@@ -1318,13 +1318,26 @@ $(document).on('blur', '.dateY, .dateM, .dateD', function() {
         return false;
     }
 
-    const _yTarget = $(`input[name=${_name}_d_y]`);
-    const _mTarget = $(`input[name=${_name}_d_m]`);
-    const _dTarget = $(`input[name=${_name}_d_d]`);
+    let _yTarget = $(`input[name=${_name}_d_y]`);
+    let _mTarget = $(`input[name=${_name}_d_m]`);
+    let _dTarget = $(`input[name=${_name}_d_d]`);
 
+	if (!_yTarget.length) {//해당 규칙 없을때 다른 규칙 찾기 - Steroid때문에 추가
+        _name = _this.attr('name').replace(/_[ymd]$/, '');
+        _yTarget = $(`input[name=${_name}_y]`);
+        _mTarget = $(`input[name=${_name}_m]`);
+        _dTarget = $(`input[name=${_name}_d]`);
+    }
+	
+	/*
     let _y = _yTarget.val(); // 년
     let _m = _mTarget.val(); // 월
     let _d = _dTarget.val(); // 일
+	*/
+	
+    let _y = _yTarget.val()?? ''; // 년
+    let _m = _mTarget.val()?? ''; // 월
+    let _d = _dTarget.val()?? ''; // 일
 
     if (_m.length === 1) {
         _m = `0${_m}`;
